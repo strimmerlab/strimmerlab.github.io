@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>3&nbsp; Transformations and dimension reduction – Multivariate Statistics and Machine Learning</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./02-estimation.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c63e616a2164fee75212f002d4510366.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-af428fc371d0c56598214e0b22fb00bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -71,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -84,7 +91,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -102,17 +109,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-transformations.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Transformations and dimension reduction</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-transformations.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Transformations and dimension reduction</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -123,7 +130,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Multivariate Statistics and Machine Learning</a> 
@@ -198,13 +205,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-further-study.html" class="sidebar-item-text sidebar-link">
@@ -219,7 +223,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -270,7 +274,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -300,49 +304,49 @@ window.Quarto = {
 <p><span class="math display">\[\boldsymbol y= \underbrace{\boldsymbol a}_{\text{location parameter}}+\underbrace{\boldsymbol B}_{\text{scale parameter}} \boldsymbol x\space\]</span> <span class="math display">\[\boldsymbol y: m \times 1 \text{ random vector}\]</span> <span class="math display">\[\boldsymbol a: m \times 1 \text{ vector, location parameter}\]</span> <span class="math display">\[\boldsymbol B: m \times d \text{ matrix, scale parameter },  m \geq 1\]</span> <span class="math display">\[\boldsymbol x: d \times 1 \text{ random vector}\]</span></p>
 <p><strong>Mean and variance:</strong></p>
 <p>Mean and variance of the original vector <span class="math inline">\(\boldsymbol x\)</span>:</p>
-<p><span class="math display">\[\text{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\]</span> <span class="math display">\[\text{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\]</span></p>
+<p><span class="math display">\[\operatorname{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\]</span> <span class="math display">\[\operatorname{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\]</span></p>
 <p>Mean and variance of the transformed random vector <span class="math inline">\(\boldsymbol y\)</span>:</p>
-<p><span class="math display">\[\text{E}(\boldsymbol y)=\boldsymbol a+ \boldsymbol B\boldsymbol \mu_{\boldsymbol x}\]</span> <span class="math display">\[\text{Var}(\boldsymbol y)= \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T\]</span></p>
+<p><span class="math display">\[\operatorname{E}(\boldsymbol y)=\boldsymbol a+ \boldsymbol B\boldsymbol \mu_{\boldsymbol x}\]</span> <span class="math display">\[\operatorname{Var}(\boldsymbol y)= \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T\]</span></p>
 <p><strong>Cross-covariance and cross-correlation:</strong></p>
-<p>Cross-covariance <span class="math inline">\(\boldsymbol \Phi= \Sigma_{\boldsymbol x\boldsymbol y} =  \text{Cov}(\boldsymbol x, \boldsymbol y)\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>: <span class="math display">\[
-\boldsymbol \Phi= \text{Cov}(\boldsymbol x, \boldsymbol B\boldsymbol x) = \boldsymbol \Sigma_{\boldsymbol x}  \boldsymbol B^T
+<p>Cross-covariance <span class="math inline">\(\boldsymbol \Phi= \Sigma_{\boldsymbol x\boldsymbol y} =  \operatorname{Cov}(\boldsymbol x, \boldsymbol y)\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>: <span class="math display">\[
+\boldsymbol \Phi= \operatorname{Cov}(\boldsymbol x, \boldsymbol B\boldsymbol x) = \boldsymbol \Sigma_{\boldsymbol x}  \boldsymbol B^T
 \]</span> Note that <span class="math inline">\(\boldsymbol \Phi\)</span> is a matrix of dimensions <span class="math inline">\(d \times m\)</span> as the dimension of <span class="math inline">\(\boldsymbol x\)</span> is <span class="math inline">\(d\)</span> and the dimension of <span class="math inline">\(\boldsymbol y\)</span> is <span class="math inline">\(m\)</span>.</p>
-<p>Cross-correlation <span class="math inline">\(\boldsymbol \Psi= \boldsymbol P_{\boldsymbol x\boldsymbol y} = \text{Cor}(\boldsymbol x, \boldsymbol y)\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>: <span class="math display">\[
+<p>Cross-correlation <span class="math inline">\(\boldsymbol \Psi= \boldsymbol P_{\boldsymbol x\boldsymbol y} = \operatorname{Cor}(\boldsymbol x, \boldsymbol y)\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>: <span class="math display">\[
 \boldsymbol \Psi= \boldsymbol V_{\boldsymbol x}^{-1/2}  \boldsymbol \Phi\boldsymbol V_{\boldsymbol y}^{-1/2}
-\]</span> where <span class="math inline">\(\boldsymbol V_{\boldsymbol x} = \text{Diag}(\boldsymbol \Sigma_{\boldsymbol x})\)</span> and <span class="math inline">\(\boldsymbol V_{\boldsymbol y} = \text{Diag}(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x}  \boldsymbol B^T)\)</span> are diagonal matrices containing the variances for the components of <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>. The dimensions of the matrix <span class="math inline">\(\boldsymbol \Psi\)</span> are also <span class="math inline">\(d \times m\)</span>.</p>
+\]</span> where <span class="math inline">\(\boldsymbol V_{\boldsymbol x} = \operatorname{Diag}(\boldsymbol \Sigma_{\boldsymbol x})\)</span> and <span class="math inline">\(\boldsymbol V_{\boldsymbol y} = \operatorname{Diag}(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x}  \boldsymbol B^T)\)</span> are diagonal matrices containing the variances for the components of <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span>. The dimensions of the matrix <span class="math inline">\(\boldsymbol \Psi\)</span> are also <span class="math inline">\(d \times m\)</span>.</p>
 <p>Special cases/examples:</p>
 <div id="exm-univartrans" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.1</strong></span> Univariate case (<span class="math inline">\(d=1, m=1\)</span>): <span class="math inline">\(y=a + b x\)</span></p>
 <ul>
-<li><span class="math inline">\(\text{E}(y)=a+b\mu\)</span></li>
-<li><span class="math inline">\(\text{Var}(y)=b^2\sigma^2\)</span></li>
-<li><span class="math inline">\(\text{Cov}(y, x) = b\sigma^2\)</span></li>
-<li><span class="math inline">\(\text{Cor}(y, x) = \frac{b \sigma^2}{\sqrt{b^2\sigma^2} \sqrt{\sigma^2}  } =1\)</span></li>
+<li><span class="math inline">\(\operatorname{E}(y)=a+b\mu\)</span></li>
+<li><span class="math inline">\(\operatorname{Var}(y)=b^2\sigma^2\)</span></li>
+<li><span class="math inline">\(\operatorname{Cov}(y, x) = b\sigma^2\)</span></li>
+<li><span class="math inline">\(\operatorname{Cor}(y, x) = \frac{b \sigma^2}{\sqrt{b^2\sigma^2} \sqrt{\sigma^2}  } =1\)</span></li>
 </ul>
-<p>Note that <span class="math inline">\(y\)</span> can predicted perfectly from <span class="math inline">\(x\)</span> as <span class="math inline">\(\text{Cor}(y, x)=1\)</span>. This is because there is no error term in the transformation. See also the more general case with multiple correlation further below.</p>
+<p>Note that <span class="math inline">\(y\)</span> can predicted perfectly from <span class="math inline">\(x\)</span> as <span class="math inline">\(\operatorname{Cor}(y, x)=1\)</span>. This is because there is no error term in the transformation. See also the more general case with multiple correlation further below.</p>
 </div>
 <div id="exm-sumunivariate" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.2</strong></span> Sum of two random univariate variables: <span class="math inline">\(y = x_1 + x_2\)</span>, i.e.&nbsp;<span class="math inline">\(a=0\)</span> and <span class="math inline">\(\boldsymbol B=(1,1)\)</span></p>
 <ul>
-<li><span class="math inline">\(\text{E}(y) = \text{E}(x_1+x_2)=\mu_1+\mu_2\)</span></li>
-<li><span class="math inline">\(\text{Var}(y) = \text{Var}(x_1+x_2) = (1,1)\begin{pmatrix}
+<li><span class="math inline">\(\operatorname{E}(y) = \operatorname{E}(x_1+x_2)=\mu_1+\mu_2\)</span></li>
+<li><span class="math inline">\(\operatorname{Var}(y) = \operatorname{Var}(x_1+x_2) = (1,1)\begin{pmatrix}
 \sigma^2_1 &amp; \sigma_{12}\\
 \sigma_{12} &amp; \sigma^2_2
 \end{pmatrix} \begin{pmatrix}
 1\\
 1
-\end{pmatrix} = \sigma^2_1+\sigma^2_2+2\sigma_{12} = \text{Var}(x_1)+\text{Var}(x_2)+2\,\text{Cov}(x_1,x_2)\)</span></li>
+\end{pmatrix} = \sigma^2_1+\sigma^2_2+2\sigma_{12} = \operatorname{Var}(x_1)+\operatorname{Var}(x_2)+2\,\operatorname{Cov}(x_1,x_2)\)</span></li>
 </ul>
 </div>
 <div id="exm-transformcov" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.3</strong></span> <span class="math inline">\(y_1=a_1+b_1 x_1\)</span> and <span class="math inline">\(y_2=a_2+b_2 x_2\)</span>, i.e.&nbsp;<span class="math inline">\(\boldsymbol a= \begin{pmatrix} a_1\\ a_2 \end{pmatrix}\)</span> and<br>
 <span class="math inline">\(\boldsymbol B= \begin{pmatrix}b_1 &amp; 0\\ 0 &amp; b_2\end{pmatrix}\)</span></p>
 <ul>
-<li><span class="math inline">\(\text{E}(\boldsymbol y)= \begin{pmatrix}  a_1\\ a_2 \end{pmatrix} +  \begin{pmatrix}b_1 &amp; 0\\ 0 &amp; b_2\end{pmatrix}
+<li><span class="math inline">\(\operatorname{E}(\boldsymbol y)= \begin{pmatrix}  a_1\\ a_2 \end{pmatrix} +  \begin{pmatrix}b_1 &amp; 0\\ 0 &amp; b_2\end{pmatrix}
 \begin{pmatrix} \mu_1 \\ \mu_2\end{pmatrix}
   = \begin{pmatrix} a_1+b_1 \mu_1\\ a_2+b_2 \mu_2 \end{pmatrix}\)</span><br>
 </li>
-<li><span class="math inline">\(\text{Var}(\boldsymbol y) = \begin{pmatrix} b_1 &amp; 0\\ 0 &amp; b_2 \end{pmatrix}
+<li><span class="math inline">\(\operatorname{Var}(\boldsymbol y) = \begin{pmatrix} b_1 &amp; 0\\ 0 &amp; b_2 \end{pmatrix}
    \begin{pmatrix}
 \sigma^2_1 &amp; \sigma_{12}\\
 \sigma_{12} &amp; \sigma^2_2
@@ -352,27 +356,27 @@ window.Quarto = {
 b^2_1\sigma^2_1 &amp; b_1b_2\sigma_{12}\\
 b_1b_2\sigma_{12} &amp; b^2_2\sigma^2_2
 \end{pmatrix}\)</span><br>
-note that <span class="math inline">\(\text{Cov}(y_1, y_2) = b_1 b_2\text{Cov}(x_1,x_2)\)</span></li>
+note that <span class="math inline">\(\operatorname{Cov}(y_1, y_2) = b_1 b_2\operatorname{Cov}(x_1,x_2)\)</span></li>
 </ul>
 </div>
 </section>
 <section id="squared-multiple-correlation" class="level3">
 <h3 class="anchored" data-anchor-id="squared-multiple-correlation">Squared multiple correlation</h3>
-<p>Squared multiple correlation <span class="math inline">\(\text{MCor}(y, \boldsymbol x)^2\)</span> is a scalar measure summarising the linear association between a scalar response variable <span class="math inline">\(y\)</span> and a set of predictors <span class="math inline">\(\boldsymbol x= (x_1, \ldots, x_d)^T\)</span>. It is defined as <span class="math display">\[
+<p>Squared multiple correlation <span class="math inline">\(\operatorname{MCor}(y, \boldsymbol x)^2\)</span> is a scalar measure summarising the linear association between a scalar response variable <span class="math inline">\(y\)</span> and a set of predictors <span class="math inline">\(\boldsymbol x= (x_1, \ldots, x_d)^T\)</span>. It is defined as <span class="math display">\[
 \begin{split}
-\text{MCor}(y, \boldsymbol x)^2 &amp;= \boldsymbol \Sigma_{y \boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol xy} / \sigma^2_y\\
+\operatorname{MCor}(y, \boldsymbol x)^2 &amp;= \boldsymbol \Sigma_{y \boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol xy} / \sigma^2_y\\
 &amp;=\boldsymbol P_{y \boldsymbol x} \boldsymbol P_{ \boldsymbol x}^{-1} \boldsymbol P_{\boldsymbol xy}\\
 \end{split}
-\]</span> If <span class="math inline">\(y\)</span> can be perfectly linearly predicted by <span class="math inline">\(\boldsymbol x\)</span> then <span class="math inline">\(\text{MCor}(y, \boldsymbol x)^2 = 1\)</span>.</p>
-<p>The empirical estimate of <span class="math inline">\(\text{MCor}(y, \boldsymbol x)^2\)</span> is the <span class="math inline">\(R^2\)</span> coefficient that you will find in any software for linear regression.</p>
+\]</span> If <span class="math inline">\(y\)</span> can be perfectly linearly predicted by <span class="math inline">\(\boldsymbol x\)</span> then <span class="math inline">\(\operatorname{MCor}(y, \boldsymbol x)^2 = 1\)</span>.</p>
+<p>The empirical estimate of <span class="math inline">\(\operatorname{MCor}(y, \boldsymbol x)^2\)</span> is the <span class="math inline">\(R^2\)</span> coefficient that you will find in any software for linear regression.</p>
 <div id="exm-mcoraffine" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.4</strong></span> Squared multiple correlation for an affine transformation.</p>
-<p>Since we linearly transform <span class="math inline">\(\boldsymbol x\)</span> into <span class="math inline">\(\boldsymbol y\)</span> with no additional error involved we expect that for each component <span class="math inline">\(y_i\)</span> in <span class="math inline">\(\boldsymbol y\)</span> we have <span class="math inline">\(\text{MCor}(y_i, \boldsymbol x)^2=1\)</span>. This can be shown directly by computing <span class="math display">\[
+<p>Since we linearly transform <span class="math inline">\(\boldsymbol x\)</span> into <span class="math inline">\(\boldsymbol y\)</span> with no additional error involved we expect that for each component <span class="math inline">\(y_i\)</span> in <span class="math inline">\(\boldsymbol y\)</span> we have <span class="math inline">\(\operatorname{MCor}(y_i, \boldsymbol x)^2=1\)</span>. This can be shown directly by computing <span class="math display">\[
 \begin{split}
-\left(\text{MCor}(y_1, \boldsymbol x)^2, \ldots, \text{MCor}(y_m, \boldsymbol x)^2 \right)^T
-&amp;=\text{Diag}\left(\boldsymbol \Sigma_{\boldsymbol y\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}  \right) / \text{Diag}\left( \boldsymbol \Sigma_{\boldsymbol y} \right) \\
-&amp;= \text{Diag}\left(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) / \text{Diag}\left( \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) \\
-&amp;= \text{Diag}\left(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) / \text{Diag}\left( \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) \\
+\left(\operatorname{MCor}(y_1, \boldsymbol x)^2, \ldots, \operatorname{MCor}(y_m, \boldsymbol x)^2 \right)^T
+&amp;=\operatorname{Diag}\left(\boldsymbol \Sigma_{\boldsymbol y\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}  \right) / \operatorname{Diag}\left( \boldsymbol \Sigma_{\boldsymbol y} \right) \\
+&amp;= \operatorname{Diag}\left(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1} \boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) / \operatorname{Diag}\left( \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) \\
+&amp;= \operatorname{Diag}\left(\boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) / \operatorname{Diag}\left( \boldsymbol B\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol B^T \right) \\
 &amp;=\left(1, \ldots, 1 \right)^T\\
 \end{split}
 \]</span></p>
@@ -387,30 +391,30 @@ note that <span class="math inline">\(\text{Cov}(y_1, y_2) = b_1 b_2\text{Cov}(x
 <div id="exm-orthotrans" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.5</strong></span> <strong>Orthogonal transformation</strong></p>
 <p>Setting <span class="math inline">\(\boldsymbol a=0\)</span> and <span class="math inline">\(\boldsymbol B=\boldsymbol Q\)</span> to an orthogonal matrix <span class="math inline">\(\boldsymbol Q\)</span> yields an orthogonal transformation. The inverse transformation is given by setting <span class="math inline">\(\boldsymbol B^{-1} = \boldsymbol Q^T\)</span>.</p>
-<p>Assume that <span class="math inline">\(\boldsymbol x\)</span> has a positive definite covariance matrix <span class="math inline">\(\text{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> with eigenvalue decomposition <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x} = \boldsymbol U_1 \boldsymbol \Lambda\boldsymbol U_1^T\)</span>. After orthogonal transformation <span class="math inline">\(\boldsymbol y= \boldsymbol Q\boldsymbol x\)</span> the covariance matrix for <span class="math inline">\(\boldsymbol y\)</span> is <span class="math inline">\(\text{Var}(\boldsymbol y)= \boldsymbol \Sigma_{\boldsymbol y} = \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol Q^T = \boldsymbol Q\boldsymbol U_1 \boldsymbol \Lambda\boldsymbol U_1^T\boldsymbol Q^T = \boldsymbol U_2 \boldsymbol \Lambda\boldsymbol U_2^T\)</span> where <span class="math inline">\(\boldsymbol U_2 = \boldsymbol Q\boldsymbol U_1\)</span> is another orthogonal matrix. This shows that an orthogonal transformation reorientates the principal axes of the ellipse corresponding to covariance matrix, without changing the shape of the ellipse itself as the eigenvalues stay the same.</p>
+<p>Assume that <span class="math inline">\(\boldsymbol x\)</span> has a positive definite covariance matrix <span class="math inline">\(\operatorname{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> with eigenvalue decomposition <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x} = \boldsymbol U_1 \boldsymbol \Lambda\boldsymbol U_1^T\)</span>. After orthogonal transformation <span class="math inline">\(\boldsymbol y= \boldsymbol Q\boldsymbol x\)</span> the covariance matrix for <span class="math inline">\(\boldsymbol y\)</span> is <span class="math inline">\(\operatorname{Var}(\boldsymbol y)= \boldsymbol \Sigma_{\boldsymbol y} = \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x} \boldsymbol Q^T = \boldsymbol Q\boldsymbol U_1 \boldsymbol \Lambda\boldsymbol U_1^T\boldsymbol Q^T = \boldsymbol U_2 \boldsymbol \Lambda\boldsymbol U_2^T\)</span> where <span class="math inline">\(\boldsymbol U_2 = \boldsymbol Q\boldsymbol U_1\)</span> is another orthogonal matrix. This shows that an orthogonal transformation reorientates the principal axes of the ellipse corresponding to covariance matrix, without changing the shape of the ellipse itself as the eigenvalues stay the same.</p>
 <p>If you set <span class="math inline">\(\boldsymbol Q=\boldsymbol U_1^T\)</span> then <span class="math inline">\(\boldsymbol U_2= \boldsymbol I\)</span> and the reoriented principal axes are now parallel to the coordinate axes. This special type of orthogonal transformation is called <strong>principal component analysis</strong> (PCA) transformation. We revisit PCA in a later chapter.</p>
 </div>
 <div id="exm-whitetrans" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.6</strong></span> <strong>Whitening transformation</strong></p>
-<p>Assume that <span class="math inline">\(\boldsymbol x\)</span> has a positive definite covariance matrix <span class="math inline">\(\text{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span>. The <strong>inverse principal matrix square root</strong> is denoted by <span class="math inline">\(\boldsymbol \Sigma^{-1/2}_{\boldsymbol x}\)</span>. This can be obtained by eigendecomposition of <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x} = \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span> so that <span class="math inline">\(\boldsymbol \Sigma^{-1/2}_{\boldsymbol x} =\boldsymbol U\boldsymbol \Lambda^{-1/2} \boldsymbol U^T\)</span>.</p>
+<p>Assume that <span class="math inline">\(\boldsymbol x\)</span> has a positive definite covariance matrix <span class="math inline">\(\operatorname{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span>. The <strong>inverse principal matrix square root</strong> is denoted by <span class="math inline">\(\boldsymbol \Sigma^{-1/2}_{\boldsymbol x}\)</span>. This can be obtained by eigendecomposition of <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x} = \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span> so that <span class="math inline">\(\boldsymbol \Sigma^{-1/2}_{\boldsymbol x} =\boldsymbol U\boldsymbol \Lambda^{-1/2} \boldsymbol U^T\)</span>.</p>
 <p>Setting <span class="math inline">\(\boldsymbol a=0\)</span> and <span class="math inline">\(\boldsymbol B=\boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x}^{-1/2}\)</span> where <span class="math inline">\(\boldsymbol Q\)</span> is an orthogonal matrix yields the covariance-based parametrisation of the general whitening transformation. The matrix <span class="math inline">\(\boldsymbol B\)</span> is called the <em>whitening matrix</em> and is also often denoted by <span class="math inline">\(\boldsymbol W\)</span>.<br>
 The inverse transformation is given by setting <span class="math inline">\(\boldsymbol B^{-1} = \boldsymbol \Sigma_{\boldsymbol x}^{1/2} \boldsymbol Q^T\)</span>.</p>
-<p>After transformation <span class="math inline">\(\boldsymbol y= \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol x\)</span> the covariance matrix for <span class="math inline">\(\boldsymbol y\)</span> is <span class="math inline">\(\text{Var}(\boldsymbol y)= \boldsymbol \Sigma_{\boldsymbol y} = \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol \Sigma_{\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol Q^T = \boldsymbol Q\boldsymbol Q^T = \boldsymbol I\)</span>, hence the name of the transformation. Whitening transformations are discussed in detail later.</p>
+<p>After transformation <span class="math inline">\(\boldsymbol y= \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol x\)</span> the covariance matrix for <span class="math inline">\(\boldsymbol y\)</span> is <span class="math inline">\(\operatorname{Var}(\boldsymbol y)= \boldsymbol \Sigma_{\boldsymbol y} = \boldsymbol Q\boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol \Sigma_{\boldsymbol x} \boldsymbol \Sigma_{\boldsymbol x}^{-1/2} \boldsymbol Q^T = \boldsymbol Q\boldsymbol Q^T = \boldsymbol I\)</span>, hence the name of the transformation. Whitening transformations are discussed in detail later.</p>
 </div>
 <div id="exm-mahatrans" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.7</strong></span> <strong>Mahalanobis transform</strong></p>
 </div>
-<p>We assume <span class="math inline">\(\text{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\)</span> and a positive definite covariance matrix <span class="math inline">\(\text{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> with <span class="math inline">\(\det(\boldsymbol \Sigma_{\boldsymbol x}) &gt; 0\)</span>.</p>
+<p>We assume <span class="math inline">\(\operatorname{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\)</span> and a positive definite covariance matrix <span class="math inline">\(\operatorname{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> with <span class="math inline">\(\det(\boldsymbol \Sigma_{\boldsymbol x}) &gt; 0\)</span>.</p>
 <p>The Mahalanobis transformation is given by <span class="math display">\[
 \boldsymbol y=\boldsymbol \Sigma^{-1/2}_{\boldsymbol x}(\boldsymbol x-\boldsymbol \mu_{\boldsymbol x})
 \]</span> This corresponds to an affine transformation with <span class="math inline">\(\boldsymbol a= - \boldsymbol \Sigma^{-1/2}_{\boldsymbol x} \boldsymbol \mu_{\boldsymbol x}\)</span> and <span class="math inline">\(\boldsymbol B= \boldsymbol \Sigma^{-1/2}_{\boldsymbol x}\)</span>.</p>
 <p>The mean and the variance of <span class="math inline">\(\boldsymbol y\)</span> becomes <span class="math display">\[
-\text{E}(\boldsymbol y) = \mathbf 0\]</span> and <span class="math display">\[\text{Var}(\boldsymbol y) = \boldsymbol I_d\]</span>.</p>
+\operatorname{E}(\boldsymbol y) = \mathbf 0\]</span> and <span class="math display">\[\operatorname{Var}(\boldsymbol y) = \boldsymbol I_d\]</span>.</p>
 <p>The Mahalanobis transforms performs three functions:</p>
 <ol type="1">
 <li>Centering (<span class="math inline">\(-\boldsymbol \mu\)</span>)</li>
-<li>Standardisation <span class="math inline">\(\text{Var}(y_i)=1\)</span></li>
-<li>Decorrelation <span class="math inline">\(\text{Cor}(y_i,y_j)=0\)</span> for <span class="math inline">\(i \neq j\)</span></li>
+<li>Standardisation <span class="math inline">\(\operatorname{Var}(y_i)=1\)</span></li>
+<li>Decorrelation <span class="math inline">\(\operatorname{Cor}(y_i,y_j)=0\)</span> for <span class="math inline">\(i \neq j\)</span></li>
 </ol>
 <p>In the <strong>univariate case (<span class="math inline">\(d=1\)</span>)</strong> the coefficients reduce to <span class="math inline">\(a = - \frac{\mu_x}{\sigma_x}\)</span> and <span class="math inline">\(B = \frac{1}{\sigma_x}\)</span> and the Mahalanobis transform becomes <span class="math display">\[y = \frac{x-\mu_x}{\sigma_x}\]</span> i.e.&nbsp;it applies centering + standardisation.</p>
 <p>The <strong>Mahalanobis transformation</strong> appears implicitly in many places in multivariate statistics, e.g.&nbsp;in the multivariate normal density. It is a particular example of a whitening transformation (plus centering).</p>
@@ -420,8 +424,8 @@ The inverse transformation is given by setting <span class="math inline">\(\bold
 <p>The inverse of the Mahalanobis transform is given by <span class="math display">\[
 \boldsymbol y= \boldsymbol \mu_{\boldsymbol y}+\boldsymbol \Sigma^{1/2}_{\boldsymbol y} \boldsymbol x
 \]</span> As the Mahalanobis transform is a whitening transform the inverse Mahalonobis transform is sometimes called the Mahalanobis colouring transformation. The coefficients in the affine transformation are <span class="math inline">\(\boldsymbol a=\boldsymbol \mu_{\boldsymbol y}\)</span> and <span class="math inline">\(\boldsymbol B=\boldsymbol \Sigma^{1/2}_{\boldsymbol y}\)</span>.</p>
-<p>Starting with <span class="math inline">\(\text{E}(\boldsymbol x)=\mathbf 0\)</span> and <span class="math inline">\(\text{Var}(\boldsymbol x)=\boldsymbol I_d\)</span> the mean and variance of the transformed variable are <span class="math display">\[\text{E}(\boldsymbol y) = \boldsymbol \mu_{\boldsymbol y}
-\]</span> and <span class="math display">\[\text{Var}(\boldsymbol y) = \boldsymbol \Sigma_{\boldsymbol y}
+<p>Starting with <span class="math inline">\(\operatorname{E}(\boldsymbol x)=\mathbf 0\)</span> and <span class="math inline">\(\operatorname{Var}(\boldsymbol x)=\boldsymbol I_d\)</span> the mean and variance of the transformed variable are <span class="math display">\[\operatorname{E}(\boldsymbol y) = \boldsymbol \mu_{\boldsymbol y}
+\]</span> and <span class="math display">\[\operatorname{Var}(\boldsymbol y) = \boldsymbol \Sigma_{\boldsymbol y}
 \]</span></p>
 </section>
 <section id="transformation-of-a-density-under-an-invertible-location-scale-transformation" class="level3">
@@ -452,10 +456,10 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 </section>
 <section id="delta-method" class="level3">
 <h3 class="anchored" data-anchor-id="delta-method">Delta method</h3>
-<p>Assume that we know the mean <span class="math inline">\(\text{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\)</span> and variance <span class="math inline">\(\text{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> of <span class="math inline">\(\boldsymbol x\)</span>. Is it possible to say something about the mean and variance of the transformed random variable <span class="math inline">\(\boldsymbol y\)</span>? <span class="math display">\[
-\text{E}(\boldsymbol y)= \text{E}(\boldsymbol h(\boldsymbol x))= ?
+<p>Assume that we know the mean <span class="math inline">\(\operatorname{E}(\boldsymbol x)=\boldsymbol \mu_{\boldsymbol x}\)</span> and variance <span class="math inline">\(\operatorname{Var}(\boldsymbol x)=\boldsymbol \Sigma_{\boldsymbol x}\)</span> of <span class="math inline">\(\boldsymbol x\)</span>. Is it possible to say something about the mean and variance of the transformed random variable <span class="math inline">\(\boldsymbol y\)</span>? <span class="math display">\[
+\operatorname{E}(\boldsymbol y)= \operatorname{E}(\boldsymbol h(\boldsymbol x))= ?
 \]</span> <span class="math display">\[
-\text{Var}(\boldsymbol y) = \text{Var}(\boldsymbol h(\boldsymbol x))= ? \\
+\operatorname{Var}(\boldsymbol y) = \operatorname{Var}(\boldsymbol h(\boldsymbol x))= ? \\
 \]</span></p>
 <p>In general, for a transformation <span class="math inline">\(\boldsymbol h(\boldsymbol x)\)</span> the exact mean and variance of the transformed variable cannot be obtained analytically.</p>
 <p>However, we can find a <strong>linear approximation</strong> and then compute its mean and variance. This approximation is called the “Delta Method”, or the “law of propagation of errors”, and is credited to Gauss <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
@@ -476,18 +480,18 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
     \frac{\partial h_m(\boldsymbol x)}{\partial x_1} &amp; \dots &amp; \frac{\partial h_m(\boldsymbol x)}{\partial x_d}
     \end{pmatrix}\]</span> Note that in the Jacobian matrix by convention the gradient for each individual component of <span class="math inline">\(\boldsymbol h(\boldsymbol x)\)</span> is contained in the <em>row</em> of the matrix so the number of rows corresponds to the dimension of <span class="math inline">\(\boldsymbol h(\boldsymbol x)\)</span> and the number of columns to the dimension of <span class="math inline">\(\boldsymbol x\)</span>.</p>
 <p>First order approximation of <span class="math inline">\(\boldsymbol h(\boldsymbol x)\)</span> around <span class="math inline">\(\boldsymbol x_0=\boldsymbol \mu_{\boldsymbol x}\)</span> yields <span class="math inline">\(\boldsymbol a= \boldsymbol h(\boldsymbol \mu_{\boldsymbol x}) - D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x})\, \boldsymbol \mu_{\boldsymbol x}\)</span> and <span class="math inline">\(\boldsymbol B= D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x})\)</span> and leads directly to the <strong>multivariate Delta method</strong>:</p>
-<p><span class="math display">\[\text{E}(\boldsymbol y)\approx\boldsymbol h(\boldsymbol \mu_{\boldsymbol x})\]</span> <span class="math display">\[\text{Var}(\boldsymbol y)\approx D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x}) \, \boldsymbol \Sigma_{\boldsymbol x} \, D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x})^T\]</span></p>
-<p>The <strong>univariate Delta method</strong> is a special case: <span class="math display">\[\text{E}(y) \approx h(\mu_x)\]</span> <span class="math display">\[\text{Var}(y)\approx \sigma^2_x \, h'(\mu_x)^2\]</span></p>
-<p>Note that the Delta approximation breaks down if <span class="math inline">\(\text{Var}(\boldsymbol y)\)</span> is singular, for example if the first derivative (or gradient or Jacobian matrix) at <span class="math inline">\(\boldsymbol \mu_{\boldsymbol x}\)</span> is zero.</p>
+<p><span class="math display">\[\operatorname{E}(\boldsymbol y)\approx\boldsymbol h(\boldsymbol \mu_{\boldsymbol x})\]</span> <span class="math display">\[\operatorname{Var}(\boldsymbol y)\approx D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x}) \, \boldsymbol \Sigma_{\boldsymbol x} \, D \boldsymbol h(\boldsymbol \mu_{\boldsymbol x})^T\]</span></p>
+<p>The <strong>univariate Delta method</strong> is a special case: <span class="math display">\[\operatorname{E}(y) \approx h(\mu_x)\]</span> <span class="math display">\[\operatorname{Var}(y)\approx \sigma^2_x \, h'(\mu_x)^2\]</span></p>
+<p>Note that the Delta approximation breaks down if <span class="math inline">\(\operatorname{Var}(\boldsymbol y)\)</span> is singular, for example if the first derivative (or gradient or Jacobian matrix) at <span class="math inline">\(\boldsymbol \mu_{\boldsymbol x}\)</span> is zero.</p>
 <div id="exm-varoddsration" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.10</strong></span> <strong>Variance of the odds ratio</strong></p>
-<p>The proportion <span class="math inline">\(\hat{p} = \frac{n_1}{n}\)</span> resulting from <span class="math inline">\(n\)</span> repeats of a Bernoulli experiment has expectation <span class="math inline">\(\text{E}(\hat{p})=p\)</span> and variance <span class="math inline">\(\text{Var}(\hat{p}) = \frac{p (1-p)}{n}\)</span>. What are the (approximate) mean and the variance of the corresponding odds ratio <span class="math inline">\(\widehat{OR}=\frac{\hat{p}}{1-\hat{p}}\)</span>?</p>
-<p>With <span class="math inline">\(h(x) = \frac{x}{1-x}\)</span>, <span class="math inline">\(\widehat{OR} = h(\hat{p})\)</span> and <span class="math inline">\(h'(x) = \frac{1}{(1-x)^2}\)</span> we get using the Delta method <span class="math inline">\(\text{E}( \widehat{OR} ) \approx h(p) = \frac{p}{1-p}\)</span> and <span class="math inline">\(\text{Var}( \widehat{OR} )\approx h'(p)^2 \text{Var}( \hat{p} ) = \frac{p}{n (1-p)^3}\)</span>.</p>
+<p>The proportion <span class="math inline">\(\hat{p} = \frac{n_1}{n}\)</span> resulting from <span class="math inline">\(n\)</span> repeats of a Bernoulli experiment has expectation <span class="math inline">\(\operatorname{E}(\hat{p})=p\)</span> and variance <span class="math inline">\(\operatorname{Var}(\hat{p}) = \frac{p (1-p)}{n}\)</span>. What are the (approximate) mean and the variance of the corresponding odds ratio <span class="math inline">\(\widehat{OR}=\frac{\hat{p}}{1-\hat{p}}\)</span>?</p>
+<p>With <span class="math inline">\(h(x) = \frac{x}{1-x}\)</span>, <span class="math inline">\(\widehat{OR} = h(\hat{p})\)</span> and <span class="math inline">\(h'(x) = \frac{1}{(1-x)^2}\)</span> we get using the Delta method <span class="math inline">\(\operatorname{E}( \widehat{OR} ) \approx h(p) = \frac{p}{1-p}\)</span> and <span class="math inline">\(\operatorname{Var}( \widehat{OR} )\approx h'(p)^2 \operatorname{Var}( \hat{p} ) = \frac{p}{n (1-p)^3}\)</span>.</p>
 </div>
 <div id="exm-logtransform" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.11</strong></span> <strong>Log-transform as variance stabilisation</strong></p>
-<p>Assume <span class="math inline">\(x\)</span> has some mean <span class="math inline">\(\text{E}(x)=\mu\)</span> and variance <span class="math inline">\(\text{Var}(x) = \sigma^2 \mu^2\)</span>, i.e.&nbsp;the standard deviation <span class="math inline">\(\text{SD}(x)\)</span> is proportional to the mean <span class="math inline">\(\mu\)</span>. What are the (approximate) mean and the variance of the log-transformed variable <span class="math inline">\(\log(x)\)</span>?</p>
-<p>With <span class="math inline">\(h(x) = \log(x)\)</span> and <span class="math inline">\(h'(x) = \frac{1}{x}\)</span> we get using the Delta method <span class="math inline">\(\text{E}( \log(x) ) \approx h(\mu) = \log(\mu)\)</span> and <span class="math inline">\(\text{Var}( \log(x) )\approx h'(\mu)^2 \text{Var}( x ) = \left(\frac{1}{\mu} \right)^2 \sigma^2 \mu^2 = \sigma^2\)</span>. Thus, after applying the log-transform the variance does not depend any more on the mean!</p>
+<p>Assume <span class="math inline">\(x\)</span> has some mean <span class="math inline">\(\operatorname{E}(x)=\mu\)</span> and variance <span class="math inline">\(\operatorname{Var}(x) = \sigma^2 \mu^2\)</span>, i.e.&nbsp;the standard deviation <span class="math inline">\(\operatorname{SD}(x)\)</span> is proportional to the mean <span class="math inline">\(\mu\)</span>. What are the (approximate) mean and the variance of the log-transformed variable <span class="math inline">\(\log(x)\)</span>?</p>
+<p>With <span class="math inline">\(h(x) = \log(x)\)</span> and <span class="math inline">\(h'(x) = \frac{1}{x}\)</span> we get using the Delta method <span class="math inline">\(\operatorname{E}( \log(x) ) \approx h(\mu) = \log(\mu)\)</span> and <span class="math inline">\(\operatorname{Var}( \log(x) )\approx h'(\mu)^2 \operatorname{Var}( x ) = \left(\frac{1}{\mu} \right)^2 \sigma^2 \mu^2 = \sigma^2\)</span>. Thus, after applying the log-transform the variance does not depend any more on the mean!</p>
 </div>
 </section>
 <section id="transformation-of-a-probability-density-function-under-a-general-invertible-transformation" class="level3">
@@ -542,16 +546,16 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 <h3 class="anchored" data-anchor-id="whitening-transformation-and-whitening-constraint">Whitening transformation and whitening constraint</h3>
 <p><strong>Starting point:</strong></p>
 <p>Random vector <span class="math inline">\(\boldsymbol x\sim F_{\boldsymbol x}\)</span> <strong>not necessarily from multivariate normal</strong>.</p>
-<p><span class="math inline">\(\boldsymbol x\)</span> has mean <span class="math inline">\(\text{E}(\boldsymbol x)=\boldsymbol \mu\)</span> and a positive definite (invertible) covariance matrix <span class="math inline">\(\text{Var}(\boldsymbol x) = \boldsymbol \Sigma\)</span>.</p>
+<p><span class="math inline">\(\boldsymbol x\)</span> has mean <span class="math inline">\(\operatorname{E}(\boldsymbol x)=\boldsymbol \mu\)</span> and a positive definite (invertible) covariance matrix <span class="math inline">\(\operatorname{Var}(\boldsymbol x) = \boldsymbol \Sigma\)</span>.</p>
 <p>Note that in the following we leave out the subscript <span class="math inline">\(\boldsymbol x\)</span> for the covariance of <span class="math inline">\(\boldsymbol x\)</span> unless it is needed for clarification.</p>
 <p>The covariance can be split into positive variances <span class="math inline">\(\boldsymbol V\)</span> and a positive definite invertible correlation matrix <span class="math inline">\(\boldsymbol P\)</span> so that <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol V^{1/2} \boldsymbol P\boldsymbol V^{1/2}\)</span>.</p>
 <p><strong>Whitening transformation:</strong></p>
-<p><span class="math display">\[\underbrace{\boldsymbol z}_{d \times 1 \text{ vector }} = \underbrace{\boldsymbol W}_{d \times d \text{ whitening matrix }} \underbrace{\boldsymbol x}_{d \times 1 \text{ vector }}\]</span> <strong>Objective</strong>: choose <span class="math inline">\(\boldsymbol W\)</span> so that <span class="math inline">\(\text{Var}(\boldsymbol z)=\boldsymbol I_d\)</span></p>
+<p><span class="math display">\[\underbrace{\boldsymbol z}_{d \times 1 \text{ vector }} = \underbrace{\boldsymbol W}_{d \times d \text{ whitening matrix }} \underbrace{\boldsymbol x}_{d \times 1 \text{ vector }}\]</span> <strong>Objective</strong>: choose <span class="math inline">\(\boldsymbol W\)</span> so that <span class="math inline">\(\operatorname{Var}(\boldsymbol z)=\boldsymbol I_d\)</span></p>
 <p>For Mahalanobis/ZCA whitening we already know from <a href="#exm-mahatrans" class="quarto-xref">Example&nbsp;<span>3.7</span></a> that <span class="math inline">\(\boldsymbol W^{\text{ZCA}}=\boldsymbol \Sigma^{-1/2}\)</span>.</p>
 <p>In general, the whitening matrix <span class="math inline">\(\boldsymbol W\)</span> needs to satisfy a constraint: <span class="math display">\[
 \begin{array}{lll}
-                &amp; \text{Var}(\boldsymbol z) &amp; = \boldsymbol I_d \\
-\Longrightarrow &amp; \text{Var}(\boldsymbol W\boldsymbol x) &amp;= \boldsymbol W\boldsymbol \Sigma\boldsymbol W^T = \boldsymbol I_d \\
+                &amp; \operatorname{Var}(\boldsymbol z) &amp; = \boldsymbol I_d \\
+\Longrightarrow &amp; \operatorname{Var}(\boldsymbol W\boldsymbol x) &amp;= \boldsymbol W\boldsymbol \Sigma\boldsymbol W^T = \boldsymbol I_d \\
 \Longrightarrow &amp;  \boldsymbol W\, \boldsymbol \Sigma\, \boldsymbol W^T \boldsymbol W= \boldsymbol W&amp; \\
 \end{array}
 \]</span> <span class="math display">\[\Longrightarrow \text{constraint on whitening matrix: } \boldsymbol W^T \boldsymbol W= \boldsymbol \Sigma^{-1}\]</span></p>
@@ -597,7 +601,7 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 <ol type="a">
 <li><p><strong>Cross-covariance</strong> <span class="math inline">\(\boldsymbol \Phi= \Sigma_{\boldsymbol x\boldsymbol z}\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>: <span class="math display">\[
 \begin{split}
-\boldsymbol \Phi= \text{Cov}(\boldsymbol x, \boldsymbol z) &amp; = \text{Cov}( \boldsymbol x,\boldsymbol W\boldsymbol x)\\
+\boldsymbol \Phi= \operatorname{Cov}(\boldsymbol x, \boldsymbol z) &amp; = \operatorname{Cov}( \boldsymbol x,\boldsymbol W\boldsymbol x)\\
 &amp; = \boldsymbol \Sigma\boldsymbol W^T \\
 &amp;= \boldsymbol \Sigma\, \boldsymbol \Sigma^{-1/2} \boldsymbol Q_1^T \\
 &amp;= \boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T\\
@@ -611,7 +615,7 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 \boldsymbol \Sigma^{1/2} \boldsymbol Q_1^{T}   = \boldsymbol \Phi\)</span>.</p></li>
 <li><p><strong>Cross-correlation</strong> <span class="math inline">\(\boldsymbol \Psi= \boldsymbol P_{\boldsymbol x\boldsymbol z}\)</span> between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>: <span class="math display">\[
 \begin{split}
-\boldsymbol \Psi= \text{Cor}(\boldsymbol x, \boldsymbol z) &amp; = \boldsymbol V^{-1/2} \boldsymbol \Phi\\
+\boldsymbol \Psi= \operatorname{Cor}(\boldsymbol x, \boldsymbol z) &amp; = \boldsymbol V^{-1/2} \boldsymbol \Phi\\
 &amp; =  \boldsymbol V^{-1/2} \boldsymbol \Sigma\boldsymbol W^T \\
 &amp;=\boldsymbol V^{-1/2} \boldsymbol \Sigma\boldsymbol V^{-1/2} \boldsymbol P^{-1/2} \boldsymbol Q_2^T\\
 &amp; =  \boldsymbol P^{1/2}  \boldsymbol Q_2^T\\
@@ -636,26 +640,26 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 <p>Hence, the cross-covariance matrix <span class="math inline">\(\boldsymbol \Phi\)</span> plays the role of <em>loadings</em> linking the latent variable <span class="math inline">\(\boldsymbol z\)</span> with the original <span class="math inline">\(\boldsymbol x\)</span>. Similarly, the cross-correlation matrix <span class="math inline">\(\boldsymbol \Psi\)</span> contains the <em>correlation loadings</em> linking the (already standardised) latent variable <span class="math inline">\(\boldsymbol z\)</span> with the standardised <span class="math inline">\(\boldsymbol x\)</span>.</p>
 <p>In the convention we use here the rows correspond to the original variables and the columns to the whitened latent variables.</p>
 <p><strong>Multiple correlation coefficients from <span class="math inline">\(\boldsymbol z\)</span> back to <span class="math inline">\(\boldsymbol x\)</span>:</strong></p>
-<p>We consider the backtransformation from the whitened variable <span class="math inline">\(\boldsymbol z\)</span> to the original variables <span class="math inline">\(\boldsymbol x\)</span> and note that the components of <span class="math inline">\(\boldsymbol z\)</span> are all uncorrelated witth <span class="math inline">\(\boldsymbol P_{\boldsymbol z} = \boldsymbol I\)</span>. The squared multiple correlation coefficient <span class="math inline">\(\text{MCor}(x_i, \boldsymbol z)\)</span> between each <span class="math inline">\(x_i\)</span> and all <span class="math inline">\(\boldsymbol z\)</span> is therefore just the sum of the corresponding squared correlations <span class="math inline">\(\text{Cor}(x_i, z_j)^2\)</span>: <span class="math display">\[
+<p>We consider the backtransformation from the whitened variable <span class="math inline">\(\boldsymbol z\)</span> to the original variables <span class="math inline">\(\boldsymbol x\)</span> and note that the components of <span class="math inline">\(\boldsymbol z\)</span> are all uncorrelated witth <span class="math inline">\(\boldsymbol P_{\boldsymbol z} = \boldsymbol I\)</span>. The squared multiple correlation coefficient <span class="math inline">\(\operatorname{MCor}(x_i, \boldsymbol z)\)</span> between each <span class="math inline">\(x_i\)</span> and all <span class="math inline">\(\boldsymbol z\)</span> is therefore just the sum of the corresponding squared correlations <span class="math inline">\(\operatorname{Cor}(x_i, z_j)^2\)</span>: <span class="math display">\[
 \begin{split}
-\text{MCor}(x_i, \boldsymbol z)^2 &amp;=  \boldsymbol P_{x_i \boldsymbol z} \boldsymbol P_{\boldsymbol z}^{-1} \boldsymbol P_{\boldsymbol zx_i} = \\
-             &amp; \sum_{j=1}^d  \text{Cor}(x_i, z_j)^2  \\
+\operatorname{MCor}(x_i, \boldsymbol z)^2 &amp;=  \boldsymbol P_{x_i \boldsymbol z} \boldsymbol P_{\boldsymbol z}^{-1} \boldsymbol P_{\boldsymbol zx_i} = \\
+             &amp; \sum_{j=1}^d  \operatorname{Cor}(x_i, z_j)^2  \\
 &amp;  = \sum_{j=1}^d \psi_{ij}^2 = 1
 \end{split}
 \]</span> As shown earlier for a general linear one-to-one- transformation (which includes whitening as special case) the squared multiple correlation must be 1 because there is no error. We can confirm this by computing the <strong>row sums of squares</strong> of the cross-correlation matrix <span class="math inline">\(\boldsymbol \Psi\)</span> in matrix notation <span class="math display">\[
 \begin{split}
-\text{Diag}\left(\boldsymbol \Psi\boldsymbol \Psi^T\right) &amp;= \text{Diag}\left(\boldsymbol P^{1/2} \boldsymbol Q_2^T \boldsymbol Q_2\boldsymbol P^{1/2}\right) \\
-&amp;= \text{Diag}(\boldsymbol P) \\
+\operatorname{Diag}\left(\boldsymbol \Psi\boldsymbol \Psi^T\right) &amp;= \operatorname{Diag}\left(\boldsymbol P^{1/2} \boldsymbol Q_2^T \boldsymbol Q_2\boldsymbol P^{1/2}\right) \\
+&amp;= \operatorname{Diag}(\boldsymbol P) \\
 &amp;= (1, \ldots, 1)^T\\
 \end{split}
 \]</span> from which it is clear that the choice of <span class="math inline">\(\boldsymbol Q_2\)</span> is not relevant.</p>
 <p>Similarly, the <strong>row sums of squares</strong> of the cross-covariance matrix <span class="math inline">\(\boldsymbol \Phi\)</span> equal the variances of the original variables, regardless of <span class="math inline">\(\boldsymbol Q_1\)</span>: <span class="math display">\[
-\sum_{j=1}^d \phi_{ij}^2 = \text{Var}(x_i)
+\sum_{j=1}^d \phi_{ij}^2 = \operatorname{Var}(x_i)
 \]</span> or in matrix notation <span class="math display">\[
 \begin{split}
-\text{Diag}\left(\boldsymbol \Phi\boldsymbol \Phi^T\right) &amp;= \text{Diag}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T \boldsymbol Q_1 \boldsymbol \Sigma^{1/2}\right) \\
-&amp;= \text{Diag}(\boldsymbol \Sigma) \\
-&amp;= (\text{Var}(x_1), \ldots, \text{Var}(x_d)^T\\
+\operatorname{Diag}\left(\boldsymbol \Phi\boldsymbol \Phi^T\right) &amp;= \operatorname{Diag}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T \boldsymbol Q_1 \boldsymbol \Sigma^{1/2}\right) \\
+&amp;= \operatorname{Diag}(\boldsymbol \Sigma) \\
+&amp;= (\operatorname{Var}(x_1), \ldots, \operatorname{Var}(x_d)^T\\
 \end{split}
 \]</span></p>
 </section>
@@ -663,54 +667,54 @@ f_{\boldsymbol y}(\boldsymbol y) &amp;= |\det(\boldsymbol \Sigma^{1/2}_{\boldsym
 <h3 class="anchored" data-anchor-id="summaries-of-cross-covariance-boldsymbol-phi-and-cross-correlation-boldsymbol-psi-resulting-from-whitening-transformations">Summaries of cross-covariance <span class="math inline">\(\boldsymbol \Phi\)</span> and cross-correlation <span class="math inline">\(\boldsymbol \Psi\)</span> resulting from whitening transformations</h3>
 <p><strong>Matrix trace:</strong></p>
 <p>A simply summary of a matrix is its trace. For the cross-covariance matrix <span class="math inline">\(\boldsymbol \Phi\)</span> the trace is the sum of all covariances between corresponding elements in <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>: <span class="math display">\[
-\text{Tr}(\boldsymbol \Phi) =  \sum_{i=1}^d \text{Cov}(x_i, z_i) =  \sum_{i=1}^d  \phi_{ii} = \text{Tr}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T\right)
+\operatorname{Tr}(\boldsymbol \Phi) =  \sum_{i=1}^d \operatorname{Cov}(x_i, z_i) =  \sum_{i=1}^d  \phi_{ii} = \operatorname{Tr}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T\right)
 \]</span> Likewise, for the cross-correlation matrix <span class="math inline">\(\boldsymbol \Psi\)</span> the trace is the sum of all correlations between corresponding elements in <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>: <span class="math display">\[
-\text{Tr}(\boldsymbol \Psi) =  \sum_{i=1}^d \text{Cor}(x_i, z_i) =  \sum_{i=1}^d  \psi_{ii} = \text{Tr}\left(\boldsymbol P^{1/2} \boldsymbol Q_2^T\right)
+\operatorname{Tr}(\boldsymbol \Psi) =  \sum_{i=1}^d \operatorname{Cor}(x_i, z_i) =  \sum_{i=1}^d  \psi_{ii} = \operatorname{Tr}\left(\boldsymbol P^{1/2} \boldsymbol Q_2^T\right)
 \]</span></p>
 <p>In both cases the value of the trace depends on <span class="math inline">\(\boldsymbol Q_1\)</span> and <span class="math inline">\(\boldsymbol Q_2\)</span>. Interestingly, there is unique choice such that the trace is maximised.</p>
-<p>Specifically, to maximise <span class="math inline">\(\text{Tr}(\boldsymbol \Phi)\)</span> we conduct the following steps:</p>
+<p>Specifically, to maximise <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Phi)\)</span> we conduct the following steps:</p>
 <ol type="i">
 <li>Apply eigendecomposition to <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span>. Note that <span class="math inline">\(\boldsymbol \Lambda\)</span> is diagonal with positive eigenvalues <span class="math inline">\(\lambda_i &gt; 0\)</span> as <span class="math inline">\(\boldsymbol \Sigma\)</span> is positive definite and <span class="math inline">\(\boldsymbol U\)</span> is an orthogonal matrix.</li>
 <li>The objective function becomes <span class="math display">\[
 \begin{split}
-\text{Tr}(\boldsymbol \Phi) &amp;= \text{Tr}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T\right)\\
-&amp;= \text{Tr}\left( \boldsymbol U\boldsymbol \Lambda^{1/2} \boldsymbol U^T \boldsymbol Q_1^T \right) \\
-&amp;= \text{Tr}\left(\boldsymbol \Lambda^{1/2} \, \boldsymbol U^T \boldsymbol Q_1^T \boldsymbol U\right) \\
-&amp; = \text{Tr}\left(\boldsymbol \Lambda^{1/2} \, \boldsymbol B\right) \\
+\operatorname{Tr}(\boldsymbol \Phi) &amp;= \operatorname{Tr}\left(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T\right)\\
+&amp;= \operatorname{Tr}\left( \boldsymbol U\boldsymbol \Lambda^{1/2} \boldsymbol U^T \boldsymbol Q_1^T \right) \\
+&amp;= \operatorname{Tr}\left(\boldsymbol \Lambda^{1/2} \, \boldsymbol U^T \boldsymbol Q_1^T \boldsymbol U\right) \\
+&amp; = \operatorname{Tr}\left(\boldsymbol \Lambda^{1/2} \, \boldsymbol B\right) \\
 &amp; = \sum_{i=1}^d \lambda_i^{1/2} b_{ii}.
 \end{split}
 \]</span> Note that the product of two orthogonal matrices is itself an orthogonal matrix. Therefore, <span class="math inline">\(\boldsymbol B= \boldsymbol U^T \boldsymbol Q_1^T \boldsymbol U\)</span> is an orthogonal matrix and <span class="math inline">\(\boldsymbol Q_1 = \boldsymbol U\boldsymbol B^T \boldsymbol U^T\)</span>.</li>
 <li>As <span class="math inline">\(\lambda_i &gt; 0\)</span> and all <span class="math inline">\(b_{ii} \in [-1, 1]\)</span> the objective function is maximised for <span class="math inline">\(b_{ii}=1\)</span>, i.e.&nbsp;for <span class="math inline">\(\boldsymbol B=\boldsymbol I\)</span>.</li>
-<li>In turn this implies that <span class="math inline">\(\text{Tr}(\boldsymbol \Phi)\)</span> is maximised for <span class="math inline">\(\boldsymbol Q_1=\boldsymbol I\)</span>.</li>
+<li>In turn this implies that <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Phi)\)</span> is maximised for <span class="math inline">\(\boldsymbol Q_1=\boldsymbol I\)</span>.</li>
 </ol>
-<p>Similarly, to maximise <span class="math inline">\(\text{Tr}(\boldsymbol \Psi)\)</span> we</p>
+<p>Similarly, to maximise <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Psi)\)</span> we</p>
 <ul>
 <li>decompose <span class="math inline">\(\boldsymbol P= \boldsymbol G\boldsymbol \Theta\boldsymbol G^T\)</span> and then, following the above,<br>
 </li>
-<li>find that <span class="math inline">\(\text{Tr}(\boldsymbol \Psi) = \text{Tr}\left(\boldsymbol \Theta^{1/2} \, \boldsymbol G^T \boldsymbol Q_2^T \boldsymbol G\right)\)</span> is maximised for <span class="math inline">\(\boldsymbol Q_2=\boldsymbol I\)</span>.</li>
+<li>find that <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Psi) = \operatorname{Tr}\left(\boldsymbol \Theta^{1/2} \, \boldsymbol G^T \boldsymbol Q_2^T \boldsymbol G\right)\)</span> is maximised for <span class="math inline">\(\boldsymbol Q_2=\boldsymbol I\)</span>.</li>
 </ul>
 <p><strong>Squared Frobenius norm and total variation:</strong></p>
 <p>Another way to summarise and dissect the association between <span class="math inline">\(\boldsymbol x\)</span> and the corresponding whitened <span class="math inline">\(\boldsymbol z\)</span> is the squared Frobenius norm and the total variation based on <span class="math inline">\(\boldsymbol \Phi\)</span> and <span class="math inline">\(\boldsymbol \Psi\)</span>.</p>
 <p>The squared Frobenius norm (Euclidean) norm is the sum of squared elements of a matrix.</p>
 <p>If we consider the squared Frobenius norm of the cross-covariance matrix, i.e.&nbsp;the sum of squared covariances between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>, <span class="math display">\[
-|| \boldsymbol \Phi||_F^2 = \sum_{i=1}^d \sum_{j=1}^d \phi_{ij}^2 =  \text{Tr}(\boldsymbol \Phi^T \boldsymbol \Phi) = \text{Tr}( \boldsymbol \Sigma)
+|| \boldsymbol \Phi||_F^2 = \sum_{i=1}^d \sum_{j=1}^d \phi_{ij}^2 =  \operatorname{Tr}(\boldsymbol \Phi^T \boldsymbol \Phi) = \operatorname{Tr}( \boldsymbol \Sigma)
 \]</span> we find that this equals the <strong>total variation</strong> of <span class="math inline">\(\boldsymbol \Sigma\)</span> and that it does not depend on <span class="math inline">\(\boldsymbol Q_1\)</span>. Likewise, computing the squared Frobenius norm of the cross-correlation matrix, i.e.&nbsp;the sum of squared correlations between <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>, <span class="math display">\[
-|| \boldsymbol \Psi||_F^2  = \sum_{i=1}^d \sum_{j=1}^d \psi_{ij}^2= \text{Tr}\left(\boldsymbol \Psi^T  \boldsymbol \Psi\right) =\text{Tr}\left( \boldsymbol P\right) = d
+|| \boldsymbol \Psi||_F^2  = \sum_{i=1}^d \sum_{j=1}^d \psi_{ij}^2= \operatorname{Tr}\left(\boldsymbol \Psi^T  \boldsymbol \Psi\right) =\operatorname{Tr}\left( \boldsymbol P\right) = d
 \]</span> yields the total variation of <span class="math inline">\(\boldsymbol P\)</span> which also does not depend on <span class="math inline">\(\boldsymbol Q_2\)</span>. Note this is because the squared Frobenius norm is invariant against rotations and reflections.</p>
 <p><strong>Proportion of total variation:</strong></p>
 <p>We can now compute the contribution of each whitened component <span class="math inline">\(z_j\)</span> to the total variation. The sum of squared covariances of each <span class="math inline">\(z_j\)</span> with all <span class="math inline">\(x_1, \ldots, x_d\)</span> is <span class="math display">\[
-h_j = \sum^d_{i=1}\text{Cov}(x_i,z_j)^2 = \sum^d_{i=1} \phi_{ij}^2
-\]</span> with <span class="math inline">\(\sum_{j=1}^d h_j = \text{Tr}\left(\boldsymbol \Sigma\right)\)</span> the total variation. In vector notation the contributions are written as the <strong>column sums of squares</strong> of <span class="math inline">\(\boldsymbol \Phi\)</span> <span class="math display">\[
-\boldsymbol h= (h_1,\ldots,h_d)^T = \text{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi) = \text{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)\,.
+h_j = \sum^d_{i=1}\operatorname{Cov}(x_i,z_j)^2 = \sum^d_{i=1} \phi_{ij}^2
+\]</span> with <span class="math inline">\(\sum_{j=1}^d h_j = \operatorname{Tr}\left(\boldsymbol \Sigma\right)\)</span> the total variation. In vector notation the contributions are written as the <strong>column sums of squares</strong> of <span class="math inline">\(\boldsymbol \Phi\)</span> <span class="math display">\[
+\boldsymbol h= (h_1,\ldots,h_d)^T = \operatorname{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi) = \operatorname{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)\,.
 \]</span> The relative contribution of <span class="math inline">\(z_j\)</span> versus the total variation is <span class="math display">\[
-\frac{ h_j }{\text{Tr}\left( \boldsymbol \Sigma\right)} \,.
+\frac{ h_j }{\operatorname{Tr}\left( \boldsymbol \Sigma\right)} \,.
 \]</span> Crucially, in contrast to total variation, the contributions <span class="math inline">\(h_j\)</span> depend on the choice of <span class="math inline">\(\boldsymbol Q_1\)</span>.</p>
 <p>Similarly, the sum of squared correlations of each <span class="math inline">\(z_j\)</span> with all <span class="math inline">\(x_1, \ldots, x_d\)</span> is <span class="math display">\[
-k_j = \sum^d_{i=1}\text{Cor}(x_i,z_j)^2 = \sum^d_{i=1} \psi_{ij}^2
-\]</span> with <span class="math inline">\(\sum_{i=j}^d k_j = \text{Tr}( \boldsymbol P) = d\)</span>. In vector notation this correspoinds to the <strong>column sums of squares</strong> of <span class="math inline">\(\boldsymbol \Psi\)</span> <span class="math display">\[
-\boldsymbol k= (k_1,\ldots,k_d)^T = \text{Diag}\left(\boldsymbol \Psi^T\boldsymbol \Psi\right)=\text{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)\,.
+k_j = \sum^d_{i=1}\operatorname{Cor}(x_i,z_j)^2 = \sum^d_{i=1} \psi_{ij}^2
+\]</span> with <span class="math inline">\(\sum_{i=j}^d k_j = \operatorname{Tr}( \boldsymbol P) = d\)</span>. In vector notation this correspoinds to the <strong>column sums of squares</strong> of <span class="math inline">\(\boldsymbol \Psi\)</span> <span class="math display">\[
+\boldsymbol k= (k_1,\ldots,k_d)^T = \operatorname{Diag}\left(\boldsymbol \Psi^T\boldsymbol \Psi\right)=\operatorname{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)\,.
 \]</span> The relative contribution of <span class="math inline">\(z_j\)</span> with regard to the total variation of the correlation <span class="math inline">\(\boldsymbol P\)</span> is <span class="math display">\[
-\frac{ k_j  }{\text{Tr}( \boldsymbol P)} = \frac{ k_j  }{d} \,.
+\frac{ k_j  }{\operatorname{Tr}( \boldsymbol P)} = \frac{ k_j  }{d} \,.
 \]</span> As above, the contributions <span class="math inline">\(k_j\)</span> depend on the choice of <span class="math inline">\(\boldsymbol Q_2\)</span>.</p>
 <p><strong>Maximising the proportion of total variation:</strong></p>
 <p>Interestingly, it is possible to choose a unique whitening transformation such that the contributions are maximised, i.e.&nbsp;that the sum of the <span class="math inline">\(m\)</span> largest contributions of <span class="math inline">\(h_j\)</span> and <span class="math inline">\(k_j\)</span> is as large as possible.</p>
@@ -718,9 +722,9 @@ k_j = \sum^d_{i=1}\text{Cor}(x_i,z_j)^2 = \sum^d_{i=1} \psi_{ij}^2
 \sum_{i=1}^m \lambda_i \geq \sum_{i=1}^m p_i \, ,
 \]</span> i.e.&nbsp;the sum of the largest <span class="math inline">\(m\)</span> eigenvalues is larger than or equal to the sum of the <span class="math inline">\(m\)</span> largest diagonal elements. The maximum (and equality) is only achieved if the matrix is diagonal, as in this case the diagonal elements are equal to the eigenvalues.</p>
 <p>Therefore, the optimal solution to problem of maximising the relative contributions is obtained by computing the eigendecompositions <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span> and <span class="math inline">\(\boldsymbol P= \boldsymbol G\boldsymbol \Theta\boldsymbol G^T\)</span> and diagonalise <span class="math inline">\(\boldsymbol \Phi^T\boldsymbol \Phi=\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\)</span> and <span class="math inline">\(\boldsymbol \Psi^T \boldsymbol \Psi=\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\)</span> by setting <span class="math inline">\(\boldsymbol Q_1= \boldsymbol U^T\)</span> and <span class="math inline">\(\boldsymbol Q_2= \boldsymbol G^T\)</span>, respectively. This yields for the maximised contributions <span class="math display">\[
-\boldsymbol h= \text{Diag}\left(\boldsymbol \Lambda\right)= (\lambda_1, \ldots, \lambda_d)^T
+\boldsymbol h= \operatorname{Diag}\left(\boldsymbol \Lambda\right)= (\lambda_1, \ldots, \lambda_d)^T
 \]</span> and <span class="math display">\[
-\boldsymbol k= \text{Diag}\left(\boldsymbol \Theta\right) = (\theta_1, \ldots, \theta_d)^T
+\boldsymbol k= \operatorname{Diag}\left(\boldsymbol \Theta\right) = (\theta_1, \ldots, \theta_d)^T
 \]</span> with eigenvalues <span class="math inline">\(\lambda_i\)</span> and <span class="math inline">\(\theta_i\)</span> arranged in decreasing order.</p>
 </section>
 </section>
@@ -748,23 +752,23 @@ z_3\leftrightarrow x_3 \\
 z_d\leftrightarrow x_d \\
 \end{array}
 \]</span> One possible way to implement this is to compute the expected squared difference between the two centered random vectors <span class="math inline">\(\boldsymbol z_c\)</span> and <span class="math inline">\(\boldsymbol x_c\)</span>.</p>
-<p><em>ZCA objective function</em>: <strong>minimise</strong> <span class="math inline">\(\text{E}\left( || \boldsymbol x_c - \boldsymbol z_c ||^2_F   \right)\)</span> to find an optimal whitening procedure.</p>
+<p><em>ZCA objective function</em>: <strong>minimise</strong> <span class="math inline">\(\operatorname{E}\left( || \boldsymbol x_c - \boldsymbol z_c ||^2_F   \right)\)</span> to find an optimal whitening procedure.</p>
 <p>The ZCA objective function can be simplified as follows: <span class="math display">\[
 \begin{split}
-\text{E}\left( || \boldsymbol x_c-\boldsymbol z_c ||^2_F   \right)&amp;=\text{E}\left( || \boldsymbol x_c ||^2_F   \right)  -2 \text{E}\left(  \text{Tr}\left( \boldsymbol x_c \boldsymbol z_c^T \right) \right)  + \text{E}\left( || \boldsymbol z_c ||^2_F   \right) \\
-&amp; = \text{Tr}(  \text{E}( \boldsymbol x_c \boldsymbol x_c^T ) )  - 2 \text{Tr}( \text{E}(  \boldsymbol x_c \boldsymbol z_c^T ) ) + \text{Tr}( \text{E}( \boldsymbol z_c \boldsymbol z_c^T ) )
+\operatorname{E}\left( || \boldsymbol x_c-\boldsymbol z_c ||^2_F   \right)&amp;=\operatorname{E}\left( || \boldsymbol x_c ||^2_F   \right)  -2 \operatorname{E}\left(  \operatorname{Tr}\left( \boldsymbol x_c \boldsymbol z_c^T \right) \right)  + \operatorname{E}\left( || \boldsymbol z_c ||^2_F   \right) \\
+&amp; = \operatorname{Tr}(  \operatorname{E}( \boldsymbol x_c \boldsymbol x_c^T ) )  - 2 \operatorname{Tr}( \operatorname{E}(  \boldsymbol x_c \boldsymbol z_c^T ) ) + \operatorname{Tr}( \operatorname{E}( \boldsymbol z_c \boldsymbol z_c^T ) )
    \\
-&amp; = \text{Tr}( \text{Var}(\boldsymbol x) ) - 2 \text{Tr}( \text{Cov}(\boldsymbol x, \boldsymbol z) ) +  \text{Tr}( \text{Var}(\boldsymbol z) )  \\
-&amp; = \text{Tr}(\boldsymbol \Sigma) - 2\text{Tr}(\boldsymbol \Phi)+ d \\
+&amp; = \operatorname{Tr}( \operatorname{Var}(\boldsymbol x) ) - 2 \operatorname{Tr}( \operatorname{Cov}(\boldsymbol x, \boldsymbol z) ) +  \operatorname{Tr}( \operatorname{Var}(\boldsymbol z) )  \\
+&amp; = \operatorname{Tr}(\boldsymbol \Sigma) - 2\operatorname{Tr}(\boldsymbol \Phi)+ d \\
 \end{split}
 \]</span> The same objective function can also be obtained by putting a diagonal constraint on the cross-covariance <span class="math inline">\(\boldsymbol \Phi\)</span>. Specifically, we are looking for the <span class="math inline">\(\boldsymbol \Phi\)</span> that is closest to the diagonal matrix <span class="math inline">\(\boldsymbol I\)</span> by <strong>minimising</strong> <span class="math display">\[
 \begin{split}
-|| \boldsymbol \Phi- \boldsymbol I||^2_F &amp;= || \boldsymbol \Phi||^2_F  - 2 \text{Tr}(\boldsymbol \Phi^T \boldsymbol I)  + || \boldsymbol I||^2_F \\
-&amp;= \text{Tr}(\boldsymbol \Sigma) - 2 \text{Tr}(\boldsymbol \Phi) + d \\
+|| \boldsymbol \Phi- \boldsymbol I||^2_F &amp;= || \boldsymbol \Phi||^2_F  - 2 \operatorname{Tr}(\boldsymbol \Phi^T \boldsymbol I)  + || \boldsymbol I||^2_F \\
+&amp;= \operatorname{Tr}(\boldsymbol \Sigma) - 2 \operatorname{Tr}(\boldsymbol \Phi) + d \\
 \end{split}
 \]</span> This will force the off-diagonal elements of <span class="math inline">\(\boldsymbol \Phi\)</span> to be close to zero and thus leads to sparsity in the cross-covariance matrix.</p>
-<p>The only term in the above that depends on the whitening transformation is <span class="math inline">\(-2 \text{Tr}(\boldsymbol \Phi)\)</span> as <span class="math inline">\(\boldsymbol \Phi\)</span> is a function of <span class="math inline">\(\boldsymbol Q_1\)</span>. Therefore we can use the following alternative objective:</p>
-<p><em>ZCA equivalent objective</em>: <strong>maximise</strong> <span class="math inline">\(\text{Tr}(\boldsymbol \Phi) = \text{Tr}(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T)\)</span> to find the optimal <span class="math inline">\(\boldsymbol Q_1\)</span></p>
+<p>The only term in the above that depends on the whitening transformation is <span class="math inline">\(-2 \operatorname{Tr}(\boldsymbol \Phi)\)</span> as <span class="math inline">\(\boldsymbol \Phi\)</span> is a function of <span class="math inline">\(\boldsymbol Q_1\)</span>. Therefore we can use the following alternative objective:</p>
+<p><em>ZCA equivalent objective</em>: <strong>maximise</strong> <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Phi) = \operatorname{Tr}(\boldsymbol \Sigma^{1/2} \boldsymbol Q_1^T)\)</span> to find the optimal <span class="math inline">\(\boldsymbol Q_1\)</span></p>
 <p><em>Solution</em>:</p>
 <p>From the earlier discussion we know that the optimal matrix is <span class="math display">\[
 \boldsymbol Q_1^{\text{ZCA}}=\boldsymbol I
@@ -775,9 +779,9 @@ z_d\leftrightarrow x_d \\
 \]</span> and the cross-correlation matrix <span class="math display">\[
 \boldsymbol \Psi^{\text{ZCA}} = \boldsymbol V^{-1/2} \boldsymbol \Sigma^{1/2}
 \]</span></p>
-<p>Note that <span class="math inline">\(\boldsymbol \Sigma^{1/2}\)</span> is a symmetric positive definite matrix, hence its diagonal elements are all positive. As a result, the diagonals of <span class="math inline">\(\boldsymbol \Phi^{\text{ZCA}}\)</span> and <span class="math inline">\(\boldsymbol \Psi^{\text{ZCA}}\)</span> are positive, i.e.&nbsp;<span class="math inline">\(\text{Cov}(x_i, z_i) &gt; 0\)</span> and <span class="math inline">\(\text{Cor}(x_i, z_i) &gt; 0\)</span>. Hence, for ZCA two corresponding components <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are always positively correlated!</p>
+<p>Note that <span class="math inline">\(\boldsymbol \Sigma^{1/2}\)</span> is a symmetric positive definite matrix, hence its diagonal elements are all positive. As a result, the diagonals of <span class="math inline">\(\boldsymbol \Phi^{\text{ZCA}}\)</span> and <span class="math inline">\(\boldsymbol \Psi^{\text{ZCA}}\)</span> are positive, i.e.&nbsp;<span class="math inline">\(\operatorname{Cov}(x_i, z_i) &gt; 0\)</span> and <span class="math inline">\(\operatorname{Cor}(x_i, z_i) &gt; 0\)</span>. Hence, for ZCA two corresponding components <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are always positively correlated!</p>
 <p><em>Proportion of total variation</em>:</p>
-<p>For ZCA with <span class="math inline">\(\boldsymbol Q_1=\boldsymbol I\)</span> we find that <span class="math inline">\(\boldsymbol h=\text{Diag}(\boldsymbol \Sigma) = \sum_{j=1}^d \text{Var}(x_j)\)</span> with <span class="math inline">\(h_i=\text{Var}(x_i)\)</span> hence for ZCA the proportion of total variation contributed by the latent component <span class="math inline">\(z_i\)</span> is the ratio <span class="math inline">\(\frac{\text{Var}(x_i)}{\sum_{j=1}^d \text{Var}(x_j)}\)</span>.</p>
+<p>For ZCA with <span class="math inline">\(\boldsymbol Q_1=\boldsymbol I\)</span> we find that <span class="math inline">\(\boldsymbol h=\operatorname{Diag}(\boldsymbol \Sigma) = \sum_{j=1}^d \operatorname{Var}(x_j)\)</span> with <span class="math inline">\(h_i=\operatorname{Var}(x_i)\)</span> hence for ZCA the proportion of total variation contributed by the latent component <span class="math inline">\(z_i\)</span> is the ratio <span class="math inline">\(\frac{\operatorname{Var}(x_i)}{\sum_{j=1}^d \operatorname{Var}(x_j)}\)</span>.</p>
 <p><em>Summary</em>:</p>
 <ul>
 <li>ZCA/Mahalanobis transform is the unique transformation that minimises the expected total squared component-wise difference between <span class="math inline">\(\boldsymbol x_c\)</span> and <span class="math inline">\(\boldsymbol z_c\)</span>.</li>
@@ -788,27 +792,27 @@ z_d\leftrightarrow x_d \\
 <section id="zca-cor-whitening" class="level3">
 <h3 class="anchored" data-anchor-id="zca-cor-whitening">ZCA-Cor whitening</h3>
 <p><em>Aim</em>: same as above but remove scale in <span class="math inline">\(\boldsymbol x\)</span> first before comparing to <span class="math inline">\(\boldsymbol z\)</span>.</p>
-<p><em>ZCA-cor objective function</em>: <strong>minimise</strong> <span class="math inline">\(\text{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c -\boldsymbol z_c ||^2_F \right)\)</span> to find an optimal whitening procedure.</p>
+<p><em>ZCA-cor objective function</em>: <strong>minimise</strong> <span class="math inline">\(\operatorname{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c -\boldsymbol z_c ||^2_F \right)\)</span> to find an optimal whitening procedure.</p>
 <p>This can be simplified as follows: <span class="math display">\[
 \begin{split}
-\text{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c -\boldsymbol z_c||^2_F   \right)&amp;=\text{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c ||^2_F   \right)  -2 \text{E}\left(  \text{Tr}\left( \boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol z_c^T  \right) \right) +  \text{E}\left( || \boldsymbol z_c ||^2_F   \right)\\
-&amp; = \text{Tr}(  \text{E}(\boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol x_c^T \boldsymbol V^{-1/2}) )  
-- 2 \text{Tr}( \text{E}( \boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol z_c^T  ) )
-+\text{Tr}( \text{E}( \boldsymbol z_c \boldsymbol z_c^T ) )
+\operatorname{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c -\boldsymbol z_c||^2_F   \right)&amp;=\operatorname{E}\left( || \boldsymbol V^{-1/2} \boldsymbol x_c ||^2_F   \right)  -2 \operatorname{E}\left(  \operatorname{Tr}\left( \boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol z_c^T  \right) \right) +  \operatorname{E}\left( || \boldsymbol z_c ||^2_F   \right)\\
+&amp; = \operatorname{Tr}(  \operatorname{E}(\boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol x_c^T \boldsymbol V^{-1/2}) )  
+- 2 \operatorname{Tr}( \operatorname{E}( \boldsymbol V^{-1/2} \boldsymbol x_c \boldsymbol z_c^T  ) )
++\operatorname{Tr}( \operatorname{E}( \boldsymbol z_c \boldsymbol z_c^T ) )
   \\
-&amp; = \text{Tr}(  \text{Cor}(\boldsymbol x, \boldsymbol x) ) - 2 \text{Tr}( \text{Cor}(\boldsymbol x, \boldsymbol z) ) + \text{Tr}( \text{Var}(\boldsymbol z) )   \\
-&amp; = d - 2\text{Tr}(\boldsymbol \Psi)+ d \\
-&amp; = 2d - 2\text{Tr}(\boldsymbol \Psi)
+&amp; = \operatorname{Tr}(  \operatorname{Cor}(\boldsymbol x, \boldsymbol x) ) - 2 \operatorname{Tr}( \operatorname{Cor}(\boldsymbol x, \boldsymbol z) ) + \operatorname{Tr}( \operatorname{Var}(\boldsymbol z) )   \\
+&amp; = d - 2\operatorname{Tr}(\boldsymbol \Psi)+ d \\
+&amp; = 2d - 2\operatorname{Tr}(\boldsymbol \Psi)
 \end{split}
 \]</span> The same objective function can also be obtained by putting a diagonal constraint on the cross-correlation <span class="math inline">\(\boldsymbol \Psi\)</span>. Specifically, we are looking for the <span class="math inline">\(\boldsymbol \Psi\)</span> that is closest to the diagonal matrix <span class="math inline">\(\boldsymbol I\)</span> by <strong>minimising</strong> <span class="math display">\[
 \begin{split}
-|| \boldsymbol \Psi- \boldsymbol I||^2_F &amp;= || \boldsymbol \Psi||^2_F  - 2 \text{Tr}(\boldsymbol \Psi^T \boldsymbol I)  + || \boldsymbol I||^2_F \\
-&amp;= d - 2 \text{Tr}(\boldsymbol \Psi) + d \\
-&amp;= 2 d - 2 \text{Tr}(\boldsymbol \Psi) \\
+|| \boldsymbol \Psi- \boldsymbol I||^2_F &amp;= || \boldsymbol \Psi||^2_F  - 2 \operatorname{Tr}(\boldsymbol \Psi^T \boldsymbol I)  + || \boldsymbol I||^2_F \\
+&amp;= d - 2 \operatorname{Tr}(\boldsymbol \Psi) + d \\
+&amp;= 2 d - 2 \operatorname{Tr}(\boldsymbol \Psi) \\
 \end{split}
 \]</span> This will force the off-diagonal elements of <span class="math inline">\(\boldsymbol \Psi\)</span> to be close to zero and thus leads to sparsity in the cross-correlation matrix.</p>
-<p>The only term in the above that depends on the whitening transformation is <span class="math inline">\(-2 \text{Tr}(\boldsymbol \Psi)\)</span> as <span class="math inline">\(\boldsymbol \Psi\)</span> is a function of <span class="math inline">\(\boldsymbol Q_2\)</span>. Thus we can use the following alternative objective instead:</p>
-<p><em>ZCA-cor equivalent objective</em>: <strong>maximise</strong> <span class="math inline">\(\text{Tr}(\boldsymbol \Psi)=\text{Tr}(\boldsymbol P^{1/2} \boldsymbol Q_2^T)\)</span> to find optimal <span class="math inline">\(\boldsymbol Q_2\)</span></p>
+<p>The only term in the above that depends on the whitening transformation is <span class="math inline">\(-2 \operatorname{Tr}(\boldsymbol \Psi)\)</span> as <span class="math inline">\(\boldsymbol \Psi\)</span> is a function of <span class="math inline">\(\boldsymbol Q_2\)</span>. Thus we can use the following alternative objective instead:</p>
+<p><em>ZCA-cor equivalent objective</em>: <strong>maximise</strong> <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Psi)=\operatorname{Tr}(\boldsymbol P^{1/2} \boldsymbol Q_2^T)\)</span> to find optimal <span class="math inline">\(\boldsymbol Q_2\)</span></p>
 <p><em>Solution</em>: same as above for ZCA but using correlation instead of covariance:</p>
 <p>From the earlier discussion we know that the optimal matrix is <span class="math display">\[
 \boldsymbol Q_2^{\text{ZCA-Cor}}=\boldsymbol I
@@ -819,15 +823,15 @@ z_d\leftrightarrow x_d \\
 \]</span> and the cross-correlation matrix is <span class="math display">\[
 \boldsymbol \Psi^{\text{ZCA-Cor}} = \boldsymbol P^{1/2}
 \]</span></p>
-<p>For the ZCA-cor transformation we also have <span class="math inline">\(\text{Cov}(x_i, z_i) &gt; 0\)</span> and <span class="math inline">\(\text{Cor}(x_i, z_i) &gt; 0\)</span> so that two corresponding components <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are always positively correlated!</p>
+<p>For the ZCA-cor transformation we also have <span class="math inline">\(\operatorname{Cov}(x_i, z_i) &gt; 0\)</span> and <span class="math inline">\(\operatorname{Cor}(x_i, z_i) &gt; 0\)</span> so that two corresponding components <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are always positively correlated!</p>
 <p><em>Proportion of total variation</em>:</p>
-<p>For ZCA-cor with <span class="math inline">\(\boldsymbol Q_2=\boldsymbol I\)</span> we find that <span class="math inline">\(\boldsymbol k=\text{Diag}(\boldsymbol P) = d\)</span> with all <span class="math inline">\(k_i =1\)</span>. Thus, in ZCA-cor each whitened component <span class="math inline">\(z_i\)</span> contributes equally to the total variation <span class="math inline">\(\text{Tr}(\boldsymbol P) =d\)</span>, with relative proportion <span class="math inline">\(\frac{1}{d}\)</span>.</p>
+<p>For ZCA-cor with <span class="math inline">\(\boldsymbol Q_2=\boldsymbol I\)</span> we find that <span class="math inline">\(\boldsymbol k=\operatorname{Diag}(\boldsymbol P) = d\)</span> with all <span class="math inline">\(k_i =1\)</span>. Thus, in ZCA-cor each whitened component <span class="math inline">\(z_i\)</span> contributes equally to the total variation <span class="math inline">\(\operatorname{Tr}(\boldsymbol P) =d\)</span>, with relative proportion <span class="math inline">\(\frac{1}{d}\)</span>.</p>
 <p><em>Summary</em>:</p>
 <ul>
 <li>ZCA-cor whitening is the unique whitening transformation maximising the total correlation between corresponding elements in <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol z\)</span>.</li>
 <li>ZCA-cor leads to interpretable <span class="math inline">\(\boldsymbol z\)</span> because each individual element in <span class="math inline">\(\boldsymbol z\)</span> is (typically strongly) positively correlated with the corresponding element in the original <span class="math inline">\(\boldsymbol x\)</span>.</li>
 <li>As ZCA-cor is explicitly constructed to maximise the total pairwise correlations it achieves higher total correlation than ZCA.</li>
-<li>If <span class="math inline">\(\boldsymbol x\)</span> is standardised to <span class="math inline">\(\text{Var}(x_i)=1\)</span> then ZCA and ZCA-cor are identical.</li>
+<li>If <span class="math inline">\(\boldsymbol x\)</span> is standardised to <span class="math inline">\(\operatorname{Var}(x_i)=1\)</span> then ZCA and ZCA-cor are identical.</li>
 </ul>
 </section>
 <section id="pca-whitening" class="level3">
@@ -841,12 +845,12 @@ z_2 \rightarrow   x_1, x_2, \ldots, x_d \\
 z_d \rightarrow   x_1, x_2, \ldots, x_d \\
 \end{array}
 \]</span> One way to measure the total association of the latent component <span class="math inline">\(z_j\)</span> with all the original <span class="math inline">\(x_1, \ldots, x_d\)</span> is the sum of the corresponding squared covariances <span class="math display">\[
-h_j = \sum^d_{i=1}\text{Cov}(x_i,z_j)^2 = \sum^d_{i=1} \phi_{ij}^2
+h_j = \sum^d_{i=1}\operatorname{Cov}(x_i,z_j)^2 = \sum^d_{i=1} \phi_{ij}^2
 \]</span> or equivalently the <strong>column sum of squares</strong> of <span class="math inline">\(\boldsymbol \Phi\)</span> <span class="math display">\[
-\boldsymbol h= (h_1,\ldots,h_d)^T = \text{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi) = \text{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)
-\]</span> Each <span class="math inline">\(h_j\)</span> is the contribution of <span class="math inline">\(z_j\)</span> to <span class="math inline">\(\text{Tr}\left( \boldsymbol Q_1 \boldsymbol \Sigma\boldsymbol Q_1^T  \right)= \text{Tr}(\boldsymbol \Sigma)\)</span> i.e.&nbsp;to the total variation based on <span class="math inline">\(\boldsymbol \Sigma\)</span>. As <span class="math inline">\(\text{Tr}(\boldsymbol \Sigma)\)</span> is constant this implies that there are only <span class="math inline">\(d-1\)</span> independent <span class="math inline">\(h_j\)</span>.</p>
+\boldsymbol h= (h_1,\ldots,h_d)^T = \operatorname{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi) = \operatorname{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)
+\]</span> Each <span class="math inline">\(h_j\)</span> is the contribution of <span class="math inline">\(z_j\)</span> to <span class="math inline">\(\operatorname{Tr}\left( \boldsymbol Q_1 \boldsymbol \Sigma\boldsymbol Q_1^T  \right)= \operatorname{Tr}(\boldsymbol \Sigma)\)</span> i.e.&nbsp;to the total variation based on <span class="math inline">\(\boldsymbol \Sigma\)</span>. As <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Sigma)\)</span> is constant this implies that there are only <span class="math inline">\(d-1\)</span> independent <span class="math inline">\(h_j\)</span>.</p>
 <p>In PCA-whitening we wish to concentrate most of the contributions to the total variation based on <span class="math inline">\(\boldsymbol \Sigma\)</span> in a small number of latent components.</p>
-<p><em>PCA whitening objective function</em>: find an optimal optimal <span class="math inline">\(\boldsymbol Q_1\)</span> so that the resulting set <span class="math inline">\(h_1 \geq h_2 \ldots \geq h_d\)</span> in <span class="math inline">\(\boldsymbol h= \text{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)\)</span> majorizes any other set of relative contributions.</p>
+<p><em>PCA whitening objective function</em>: find an optimal optimal <span class="math inline">\(\boldsymbol Q_1\)</span> so that the resulting set <span class="math inline">\(h_1 \geq h_2 \ldots \geq h_d\)</span> in <span class="math inline">\(\boldsymbol h= \operatorname{Diag}\left(\boldsymbol Q_1\boldsymbol \Sigma\boldsymbol Q_1^T\right)\)</span> majorizes any other set of relative contributions.</p>
 <p><em>Solution:</em></p>
 <p>Following the earlier discussion we apply Schur’s theorem and find the optimal solution by diagonalising <span class="math inline">\(\boldsymbol \Phi^T\boldsymbol \Phi\)</span> through eigendecomposition of <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span>. Hence, the optimal value for the <span class="math inline">\(\boldsymbol Q_1\)</span> matrix is <span class="math display">\[
 \boldsymbol Q_1^{\text{PCA}}=\boldsymbol U^T
@@ -860,11 +864,11 @@ and the cross-covariance matrix is <span class="math display">\[
 \]</span></p>
 <p><em>Identifiability:</em></p>
 <p>Note that all of the above (i.e.&nbsp;<span class="math inline">\(\boldsymbol Q_1^{\text{PCA}}, \boldsymbol W^{\text{PCA}}, \boldsymbol \Phi^{\text{PCA}}, \boldsymbol \Psi^{\text{PCA}}\)</span>) is not unique due to the sign ambiguity in the columns of <span class="math inline">\(\boldsymbol U\)</span>.</p>
-<p>Therefore, for identifiability reasons we may wish to impose a further constraint on <span class="math inline">\(\boldsymbol Q_1^{\text{PCA}}\)</span> or equivalently <span class="math inline">\(\boldsymbol \Phi^{\text{PCA}}\)</span>. A useful condition is to require (for the given ordering of the original variables!) that <span class="math inline">\(\boldsymbol Q_1^{\text{PCA}}\)</span> has a positive diagonal or equivalently that <span class="math inline">\(\boldsymbol \Phi^{\text{PCA}}\)</span> has a positive diagonal. This implies that <span class="math inline">\(\text{Diag}(\boldsymbol U) &gt; 0\)</span> and <span class="math inline">\(\text{Diag}(\boldsymbol \Psi^{\text{PCA}}) &gt; 0\)</span>, hence all pairs <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are positively correlated.</p>
+<p>Therefore, for identifiability reasons we may wish to impose a further constraint on <span class="math inline">\(\boldsymbol Q_1^{\text{PCA}}\)</span> or equivalently <span class="math inline">\(\boldsymbol \Phi^{\text{PCA}}\)</span>. A useful condition is to require (for the given ordering of the original variables!) that <span class="math inline">\(\boldsymbol Q_1^{\text{PCA}}\)</span> has a positive diagonal or equivalently that <span class="math inline">\(\boldsymbol \Phi^{\text{PCA}}\)</span> has a positive diagonal. This implies that <span class="math inline">\(\operatorname{Diag}(\boldsymbol U) &gt; 0\)</span> and <span class="math inline">\(\operatorname{Diag}(\boldsymbol \Psi^{\text{PCA}}) &gt; 0\)</span>, hence all pairs <span class="math inline">\(x_i\)</span> and <span class="math inline">\(z_i\)</span> are positively correlated.</p>
 <p>It is particularly important to pay attention to the sign ambiguity when comparing different computer implementations of PCA whitening (and the related PCA approach).</p>
-<p>Note that the actual objective of PCA whitening <span class="math inline">\(\text{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi)\)</span> is not affected by the sign ambiguity since the column signs of <span class="math inline">\(\boldsymbol \Phi\)</span> do not matter.</p>
+<p>Note that the actual objective of PCA whitening <span class="math inline">\(\operatorname{Diag}(\boldsymbol \Phi^T\boldsymbol \Phi)\)</span> is not affected by the sign ambiguity since the column signs of <span class="math inline">\(\boldsymbol \Phi\)</span> do not matter.</p>
 <p><em>Proportion of total variation:</em></p>
-<p>In PCA whitening the contribution <span class="math inline">\(h_i^{\text{PCA}}\)</span> of each latent component <span class="math inline">\(z_i\)</span> to the total variation based on the covariance <span class="math inline">\(\text{Tr}(\boldsymbol \Sigma) = \sum_{j=1}^d \lambda_j\)</span> is <span class="math inline">\(h_i^{\text{PCA}} = \lambda_i\)</span>. The fraction <span class="math inline">\(\frac{\lambda_i}{\sum^d_{j=1}\lambda_j}\)</span> is the relative contribution of each element in <span class="math inline">\(\boldsymbol z\)</span> to explain the total variation.</p>
+<p>In PCA whitening the contribution <span class="math inline">\(h_i^{\text{PCA}}\)</span> of each latent component <span class="math inline">\(z_i\)</span> to the total variation based on the covariance <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Sigma) = \sum_{j=1}^d \lambda_j\)</span> is <span class="math inline">\(h_i^{\text{PCA}} = \lambda_i\)</span>. The fraction <span class="math inline">\(\frac{\lambda_i}{\sum^d_{j=1}\lambda_j}\)</span> is the relative contribution of each element in <span class="math inline">\(\boldsymbol z\)</span> to explain the total variation.</p>
 <p>Thus, low ranking components <span class="math inline">\(z_i\)</span> with small <span class="math inline">\(h_i^{\text{PCA}}=\lambda_i\)</span> may be discarded. In this way PCA whitening achieves both compression and dimension reduction.</p>
 <p><em>Summary:</em></p>
 <ul>
@@ -877,12 +881,12 @@ and the cross-covariance matrix is <span class="math display">\[
 <h3 class="anchored" data-anchor-id="pca-cor-whitening">PCA-cor whitening</h3>
 <p><em>Aim</em>: same as for PCA whitening but remove scale in <span class="math inline">\(\boldsymbol x\)</span> first. This means we use squared correlations rather than squared covariances to measure compression, i.e.<br>
 <span class="math display">\[
-k_j = \sum^d_{i=1}\text{Cor}(x_i, z_j)^2 = \sum^d_{i=1} \psi_{ij}^2
+k_j = \sum^d_{i=1}\operatorname{Cor}(x_i, z_j)^2 = \sum^d_{i=1} \psi_{ij}^2
 \]</span> or in vector notation the <strong>column sum of squares</strong> of <span class="math inline">\(\boldsymbol \Psi\)</span> <span class="math display">\[
-\boldsymbol k= (k_1,\ldots,k_d)^T = \text{Diag}\left(\boldsymbol \Psi^T\boldsymbol \Psi\right)=\text{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)
-\]</span> Each <span class="math inline">\(k_j\)</span> is the contribution of <span class="math inline">\(z_j\)</span> to <span class="math inline">\(\text{Tr}\left( \boldsymbol Q_2 \boldsymbol P\boldsymbol Q_2^T  \right)= \text{Tr}(\boldsymbol P) = d\)</span> i.e.&nbsp;the total variation based on <span class="math inline">\(\boldsymbol P\)</span>. As <span class="math inline">\(\text{Tr}(\boldsymbol P)=d\)</span> is constant this implies that there are only <span class="math inline">\(d-1\)</span> independent <span class="math inline">\(k_j\)</span>.</p>
+\boldsymbol k= (k_1,\ldots,k_d)^T = \operatorname{Diag}\left(\boldsymbol \Psi^T\boldsymbol \Psi\right)=\operatorname{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)
+\]</span> Each <span class="math inline">\(k_j\)</span> is the contribution of <span class="math inline">\(z_j\)</span> to <span class="math inline">\(\operatorname{Tr}\left( \boldsymbol Q_2 \boldsymbol P\boldsymbol Q_2^T  \right)= \operatorname{Tr}(\boldsymbol P) = d\)</span> i.e.&nbsp;the total variation based on <span class="math inline">\(\boldsymbol P\)</span>. As <span class="math inline">\(\operatorname{Tr}(\boldsymbol P)=d\)</span> is constant this implies that there are only <span class="math inline">\(d-1\)</span> independent <span class="math inline">\(k_j\)</span>.</p>
 <p>In PCA-cor-whitening we wish to concentrate most of the contributions to the total variation based on <span class="math inline">\(\boldsymbol P\)</span> in a small number of latent components.</p>
-<p><em>PCA-cor whitening objective function</em>: find an optimal optimal <span class="math inline">\(\boldsymbol Q_2\)</span> so that the resulting set <span class="math inline">\(k_1 \geq k_2 \ldots \geq k_d\)</span> in <span class="math inline">\(\boldsymbol k= \text{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)\)</span> majorizes any other set of relative contributions.</p>
+<p><em>PCA-cor whitening objective function</em>: find an optimal optimal <span class="math inline">\(\boldsymbol Q_2\)</span> so that the resulting set <span class="math inline">\(k_1 \geq k_2 \ldots \geq k_d\)</span> in <span class="math inline">\(\boldsymbol k= \operatorname{Diag}\left(\boldsymbol Q_2\boldsymbol P\boldsymbol Q_2^T\right)\)</span> majorizes any other set of relative contributions.</p>
 <p><em>Solution:</em></p>
 <p>Following the earlier discussion we apply Schur’s theorem and find the optimal solution by diagonalising <span class="math inline">\(\boldsymbol \Psi^T\boldsymbol \Psi\)</span> through eigendecomposition of <span class="math inline">\(\boldsymbol P= \boldsymbol G\boldsymbol \Theta\boldsymbol G^T\)</span>. Hence, the optimal value for the <span class="math inline">\(\boldsymbol Q_2\)</span> matrix is <span class="math display">\[
 \boldsymbol Q_2^{\text{PCA-Cor}}=\boldsymbol G^T
@@ -898,16 +902,16 @@ and the cross-covariance matrix is <span class="math display">\[
 \boldsymbol \Psi^{\text{PCA-Cor}} = \boldsymbol G\boldsymbol \Theta^{1/2}
 \]</span></p>
 <p><em>Identifiability:</em></p>
-<p>As with PCA whitening, there are sign ambiguities in the above because the column signs of <span class="math inline">\(\boldsymbol G\)</span> can be freely chosen. For identifiability we may wish to impose further constraints on <span class="math inline">\(\boldsymbol Q_2^{\text{PCA-Cor}}\)</span> or equivalently on <span class="math inline">\(\boldsymbol \Psi^{\text{PCA-Cor}}\)</span>. A useful condition is to require (for the given ordering of the original variables!) that the diagonal elements of <span class="math inline">\(\boldsymbol Q_2^{\text{PCA-Cor}}\)</span> are all positive or equivalently that <span class="math inline">\(\boldsymbol \Psi^{\text{PCA-Cor}}\)</span> has a positive diagonal. This implies that <span class="math inline">\(\text{Diag}(\boldsymbol G) &gt; 0\)</span> and <span class="math inline">\(\text{Diag}(\boldsymbol \Phi^{\text{PCA-Cor}}) &gt; 0\)</span>.</p>
-<p>Note that the actual objective of PCA-cor whitening <span class="math inline">\(\text{Diag}(\boldsymbol \Psi^T\boldsymbol \Psi)\)</span> is not affected by the sign ambiguity since the column signs of <span class="math inline">\(\boldsymbol \Psi\)</span> do not matter.</p>
+<p>As with PCA whitening, there are sign ambiguities in the above because the column signs of <span class="math inline">\(\boldsymbol G\)</span> can be freely chosen. For identifiability we may wish to impose further constraints on <span class="math inline">\(\boldsymbol Q_2^{\text{PCA-Cor}}\)</span> or equivalently on <span class="math inline">\(\boldsymbol \Psi^{\text{PCA-Cor}}\)</span>. A useful condition is to require (for the given ordering of the original variables!) that the diagonal elements of <span class="math inline">\(\boldsymbol Q_2^{\text{PCA-Cor}}\)</span> are all positive or equivalently that <span class="math inline">\(\boldsymbol \Psi^{\text{PCA-Cor}}\)</span> has a positive diagonal. This implies that <span class="math inline">\(\operatorname{Diag}(\boldsymbol G) &gt; 0\)</span> and <span class="math inline">\(\operatorname{Diag}(\boldsymbol \Phi^{\text{PCA-Cor}}) &gt; 0\)</span>.</p>
+<p>Note that the actual objective of PCA-cor whitening <span class="math inline">\(\operatorname{Diag}(\boldsymbol \Psi^T\boldsymbol \Psi)\)</span> is not affected by the sign ambiguity since the column signs of <span class="math inline">\(\boldsymbol \Psi\)</span> do not matter.</p>
 <p><em>Proportion of total variation:</em></p>
-<p>In PCA-cor whitening the contribution <span class="math inline">\(k_i^{\text{PCA-Cor}}\)</span> of each latent component <span class="math inline">\(z_i\)</span> to the total variation based on the correlation <span class="math inline">\(\text{Tr}(\boldsymbol P) = d\)</span> is <span class="math inline">\(k_i^{\text{PCA-Cor}} = \theta_i\)</span>. The fraction <span class="math inline">\(\frac{\theta_i}{d}\)</span> is the relative contribution of each element in <span class="math inline">\(\boldsymbol z\)</span> to explain the total variation.</p>
+<p>In PCA-cor whitening the contribution <span class="math inline">\(k_i^{\text{PCA-Cor}}\)</span> of each latent component <span class="math inline">\(z_i\)</span> to the total variation based on the correlation <span class="math inline">\(\operatorname{Tr}(\boldsymbol P) = d\)</span> is <span class="math inline">\(k_i^{\text{PCA-Cor}} = \theta_i\)</span>. The fraction <span class="math inline">\(\frac{\theta_i}{d}\)</span> is the relative contribution of each element in <span class="math inline">\(\boldsymbol z\)</span> to explain the total variation.</p>
 <p><em>Summary:</em></p>
 <ul>
 <li>PCA-cor whitening is a whitening transformation that maximises compression with the sum of squared cross-correlations as underlying optimality criterion.</li>
 <li>There are sign ambiguities in the PCA-cor whitened variables which are inherited from the sign ambiguities in the eigenvectors.</li>
 <li>If a positive-diagonal condition on the orthogonal matrices is imposed then these sign ambiguities are fully resolved and corresponding components <span class="math inline">\(z_i\)</span> and <span class="math inline">\(x_i\)</span> are always positively correlated.</li>
-<li>If <span class="math inline">\(\boldsymbol x\)</span> is standardised to <span class="math inline">\(\text{Var}(x_i)=1\)</span>, then PCA and PCA-cor whitening are identical.</li>
+<li>If <span class="math inline">\(\boldsymbol x\)</span> is standardised to <span class="math inline">\(\operatorname{Var}(x_i)=1\)</span>, then PCA and PCA-cor whitening are identical.</li>
 </ul>
 </section>
 <section id="cholesky-whitening" class="level3">
@@ -923,7 +927,7 @@ z_3 \rightarrow &amp;  x_3, \ldots, x_d \\
 \ldots\\
 z_d \rightarrow &amp; x_d \\
 \end{array}
-\]</span> We also assume that <span class="math inline">\(\text{Cor}(x_i, z_i)&gt; 0\)</span>, i.e.&nbsp;that the cross-correlations between corresponding pairs of original and whitened variables are positive. This requirement of a positive diagonal <span class="math inline">\(\boldsymbol \Psi\)</span> ensures the uniqueness of the whitening transformation (similar as in PCA whitening above).</p>
+\]</span> We also assume that <span class="math inline">\(\operatorname{Cor}(x_i, z_i)&gt; 0\)</span>, i.e.&nbsp;that the cross-correlations between corresponding pairs of original and whitened variables are positive. This requirement of a positive diagonal <span class="math inline">\(\boldsymbol \Psi\)</span> ensures the uniqueness of the whitening transformation (similar as in PCA whitening above).</p>
 <p>The Cholesky whitening procedure can be viewed as a middle ground between ZCA whitening and PCA whitening.</p>
 <p><em>Solution</em>: In order to find such a whitening transformation we use the Cholesky decomposition and apply it to the covariance matrix <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol L\boldsymbol L^T\)</span></p>
 <p>The resulting whitening matrix is <span class="math display">\[
@@ -1051,13 +1055,13 @@ Table&nbsp;3.1: Applications of natural whitening procedures.
 <section id="pca-transformation" class="level3">
 <h3 class="anchored" data-anchor-id="pca-transformation">PCA transformation</h3>
 <p>Principal component analysis was proposed in 1933 by Harald Hotelling <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> and is very closely related to <strong>PCA whitening</strong>. The underlying mathematics was developed earlier in 1901 by Karl Pearson <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> for the problem of orthogonal regression.</p>
-<p>Assume random vector <span class="math inline">\(\boldsymbol x\)</span> with <span class="math inline">\(\text{Var}(\boldsymbol x) = \boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span>. PCA is a particular orthogonal transformation (<a href="#exm-orthotrans" class="quarto-xref">Example&nbsp;<span>3.5</span></a>) of the original <span class="math inline">\(\boldsymbol x\)</span> such that the resulting components are orthogonal: <span class="math display">\[
+<p>Assume random vector <span class="math inline">\(\boldsymbol x\)</span> with <span class="math inline">\(\operatorname{Var}(\boldsymbol x) = \boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span>. PCA is a particular orthogonal transformation (<a href="#exm-orthotrans" class="quarto-xref">Example&nbsp;<span>3.5</span></a>) of the original <span class="math inline">\(\boldsymbol x\)</span> such that the resulting components are orthogonal: <span class="math display">\[
 \underbrace{\boldsymbol t^{\text{PCA}}}_{\text{Principal components}} = \underbrace{\boldsymbol U^T}_{\text{Orthogonal matrix}}   \boldsymbol x
-\]</span> <span class="math display">\[\text{Var}(\boldsymbol t^{\text{PCA}}) = \boldsymbol \Lambda= \begin{pmatrix} \lambda_1 &amp; \dots &amp; 0 \\ \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; \dots &amp; \lambda_d\end{pmatrix}\]</span> Note that while principal components are <em>orthogonal</em> they do <em>not</em> have unit variance. Instead, the variance of the principal components <span class="math inline">\(t_i\)</span> is equal to the eigenvalues <span class="math inline">\(\lambda_i\)</span>.</p>
+\]</span> <span class="math display">\[\operatorname{Var}(\boldsymbol t^{\text{PCA}}) = \boldsymbol \Lambda= \begin{pmatrix} \lambda_1 &amp; \dots &amp; 0 \\ \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; \dots &amp; \lambda_d\end{pmatrix}\]</span> Note that while principal components are <em>orthogonal</em> they do <em>not</em> have unit variance. Instead, the variance of the principal components <span class="math inline">\(t_i\)</span> is equal to the eigenvalues <span class="math inline">\(\lambda_i\)</span>.</p>
 <p>Thus PCA itself is <em>not</em> a whitening procedure but it is very closely linked to PCA whitening which is obtained by standardising the principal components to unit variance: <span class="math inline">\(\boldsymbol z^{\text{PCA}} = \boldsymbol \Lambda^{-1/2} \boldsymbol t^{\text{PCA}} = \boldsymbol \Lambda^{-1/2} \boldsymbol U^T \boldsymbol x
 = \boldsymbol U^T \boldsymbol \Sigma^{-1/2} \boldsymbol x= \boldsymbol Q_1^{\text{PCA}} \boldsymbol \Sigma^{-1/2} \boldsymbol x= \boldsymbol W^{\text{PCA}} \boldsymbol x\)</span></p>
 <p><strong>Compression properties:</strong></p>
-<p>The total variation is <span class="math inline">\(\text{Tr}(\text{Var}(\boldsymbol t^{\text{PCA}})) = \text{Tr}( \boldsymbol \Lambda) = \sum^d_{j=1}\lambda_j\)</span>. With principle components the fraction <span class="math inline">\(\frac{\lambda_i}{\sum^d_{j=1}\lambda_j}\)</span> can be interpreted as the proportion of variation contributed by each component in <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span> to the total variation. Thus, low ranking components in <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span> with low variation may be discarded, thus leading to a reduction in dimension.</p>
+<p>The total variation is <span class="math inline">\(\operatorname{Tr}(\operatorname{Var}(\boldsymbol t^{\text{PCA}})) = \operatorname{Tr}( \boldsymbol \Lambda) = \sum^d_{j=1}\lambda_j\)</span>. With principle components the fraction <span class="math inline">\(\frac{\lambda_i}{\sum^d_{j=1}\lambda_j}\)</span> can be interpreted as the proportion of variation contributed by each component in <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span> to the total variation. Thus, low ranking components in <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span> with low variation may be discarded, thus leading to a reduction in dimension.</p>
 </section>
 <section id="application-to-data" class="level3">
 <h3 class="anchored" data-anchor-id="application-to-data">Application to data</h3>
@@ -1102,11 +1106,11 @@ Figure&nbsp;3.5: Scatter plot of first two principal components.
 </section>
 <section id="pca-correlation-loadings" class="level3">
 <h3 class="anchored" data-anchor-id="pca-correlation-loadings">PCA correlation loadings</h3>
-<p>In an earlier section we have learned that for a general whitening transformation the cross-correlations <span class="math inline">\(\boldsymbol \Psi=\text{Cor}(\boldsymbol x, \boldsymbol z)\)</span> play the role of correlation loadings in the inverse transformation: <span class="math display">\[
+<p>In an earlier section we have learned that for a general whitening transformation the cross-correlations <span class="math inline">\(\boldsymbol \Psi=\operatorname{Cor}(\boldsymbol x, \boldsymbol z)\)</span> play the role of correlation loadings in the inverse transformation: <span class="math display">\[
 \boldsymbol V^{-1/2} \boldsymbol x= \boldsymbol \Psi\boldsymbol z\, ,
 \]</span> i.e.&nbsp;they are the coefficients linking the whitened variable <span class="math inline">\(\boldsymbol z\)</span> with the standardised original variable <span class="math inline">\(\boldsymbol x\)</span>. This relationship holds therefore also for PCA-whitening with <span class="math inline">\(\boldsymbol z^{\text{PCA}}= \boldsymbol \Lambda^{-1/2} \boldsymbol U^T \boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol \Psi^{\text{PCA}} = \boldsymbol V^{-1/2} \boldsymbol U\boldsymbol \Lambda^{1/2}\)</span>.</p>
-<p>The classical PCA is not a whitening approach because <span class="math inline">\(\text{Var}(\boldsymbol t^{\text{PCA}}) \neq \boldsymbol I\)</span>. However, we can still compute cross-correlations between <span class="math inline">\(\boldsymbol x\)</span> and the principal components <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span>, resulting in <span class="math display">\[
-\text{Cor}(\boldsymbol x, \boldsymbol t^{\text{PCA}}) = \boldsymbol V^{-1/2} \boldsymbol U\boldsymbol \Lambda^{1/2}  = \boldsymbol \Psi^{\text{PCA}}
+<p>The classical PCA is not a whitening approach because <span class="math inline">\(\operatorname{Var}(\boldsymbol t^{\text{PCA}}) \neq \boldsymbol I\)</span>. However, we can still compute cross-correlations between <span class="math inline">\(\boldsymbol x\)</span> and the principal components <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span>, resulting in <span class="math display">\[
+\operatorname{Cor}(\boldsymbol x, \boldsymbol t^{\text{PCA}}) = \boldsymbol V^{-1/2} \boldsymbol U\boldsymbol \Lambda^{1/2}  = \boldsymbol \Psi^{\text{PCA}}
 \]</span> Note these are the same as the cross-correlations for PCA-whitening since <span class="math inline">\(\boldsymbol t^{\text{PCA}}\)</span> and <span class="math inline">\(\boldsymbol z^{\text{PCA}}\)</span> only differ in scale.</p>
 <p>The inverse PCA transformation is <span class="math display">\[
 \boldsymbol x= \boldsymbol U\boldsymbol t^{\text{PCA}}
@@ -1118,7 +1122,7 @@ Figure&nbsp;3.5: Scatter plot of first two principal components.
 <h3 class="anchored" data-anchor-id="pca-correlation-loadings-plot">PCA correlation loadings plot</h3>
 <p>In PCA and PCA-cor whitening as well as in classical PCA the aim is compression, i.e. to find latent variables such that most of the total variation is contributed by a small number of components.</p>
 <p>In order to be able to better interpret the top ranking PCA component we can use a visual device called <em>correlation loadings plot</em>. For this we compute the correlation between the PCA components 1 and 2 (<span class="math inline">\(t_1^{\text{PCA}}\)</span> and <span class="math inline">\(t_2^{\text{PCA}})\)</span> with all original variables <span class="math inline">\(x_1, \ldots, x_d\)</span>.</p>
-<p>For each original variable <span class="math inline">\(x_i\)</span> we therefore have two numbers between -1 and 1, the correlation <span class="math inline">\(\text{Cor}(x_i, t_1^{\text{PCA}}) = \psi_{i1}\)</span> and <span class="math inline">\(\text{Cor}(x_i, t_2^{\text{PCA}}) = \psi_{i2}\)</span> that we use as coordinates to draw a point in a plane. Recall that the row sums of squares of the correlation loadings <span class="math inline">\(\boldsymbol \Psi\)</span> are all identical to 1. Hence, the sum of the squared loadings from just the first two components is also at most 1. Thus, by construction, all points have to lie within a unit circle around the origin.<br>
+<p>For each original variable <span class="math inline">\(x_i\)</span> we therefore have two numbers between -1 and 1, the correlation <span class="math inline">\(\operatorname{Cor}(x_i, t_1^{\text{PCA}}) = \psi_{i1}\)</span> and <span class="math inline">\(\operatorname{Cor}(x_i, t_2^{\text{PCA}}) = \psi_{i2}\)</span> that we use as coordinates to draw a point in a plane. Recall that the row sums of squares of the correlation loadings <span class="math inline">\(\boldsymbol \Psi\)</span> are all identical to 1. Hence, the sum of the squared loadings from just the first two components is also at most 1. Thus, by construction, all points have to lie within a unit circle around the origin.<br>
 The original variables most strongly influenced by the two latent variables will have strong correlation and thus lie near the outer circle, whereas variables that are not influenced by the two latent variables will lie near the origin.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1213,13 +1217,14 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1239,7 +1244,8 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1248,8 +1254,69 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1263,6 +1330,7 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1307,44 +1375,54 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1443,7 +1521,10 @@ Figure&nbsp;3.6: Correlation loadings plot between the first two principal corre
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./02-estimation.html" class="pagination-link" aria-label="Multivariate estimation">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Multivariate estimation</span></span>

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>4&nbsp; Unsupervised learning and clustering – Multivariate Statistics and Machine Learning</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./03-transformations.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c63e616a2164fee75212f002d4510366.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-af428fc371d0c56598214e0b22fb00bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -106,7 +113,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -119,7 +126,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -137,17 +144,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-clustering.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Unsupervised learning and clustering</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-clustering.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Unsupervised learning and clustering</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -158,7 +165,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Multivariate Statistics and Machine Learning</a> 
@@ -233,13 +240,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-further-study.html" class="sidebar-item-text sidebar-link">
@@ -254,7 +258,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -317,7 +321,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -742,27 +746,27 @@ Figure&nbsp;4.7: Pairwise scatter plots for the original four variables of the i
 <p>Scatter plots of Iris data (<a href="#fig-scatteriris" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>):</p>
 <p>The R output from a <span class="math inline">\(K\)</span>-means analysis with known true number of clusters specified (<span class="math inline">\(K=3\)</span>) is:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>kmeans.out <span class="ot">=</span> <span class="fu">kmeans</span>(X.iris, <span class="dv">3</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>kmeans.out</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>kmeans.out <span class="ot">=</span> <span class="fu">kmeans</span>(X.iris, <span class="dv">3</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>kmeans.out</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>K-means clustering with 3 clusters of sizes 47, 50, 53
+<pre><code>K-means clustering with 3 clusters of sizes 96, 21, 33
 
 Cluster means:
   Sepal.Length Sepal.Width Petal.Length Petal.Width
-1   1.13217737  0.08812645    0.9928284   1.0141287
-2  -1.01119138  0.85041372   -1.3006301  -1.2507035
-3  -0.05005221 -0.88042696    0.3465767   0.2805873
+1    0.5690971  -0.3705265    0.6888118   0.6609378
+2   -1.3232208  -0.3718921   -1.1334386  -1.1111395
+3   -0.8135055   1.3145538   -1.2825372  -1.2156393
 
 Clustering vector:
-  [1] 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
- [38] 2 2 2 2 2 2 2 2 2 2 2 2 2 1 1 1 3 3 3 1 3 3 3 3 3 3 3 3 1 3 3 3 3 1 3 3 3
- [75] 3 1 1 1 3 3 3 3 3 3 3 1 1 3 3 3 3 3 3 3 3 3 3 3 3 3 1 3 1 1 1 1 3 1 1 1 1
-[112] 1 1 3 3 1 1 1 1 3 1 3 1 3 1 1 3 1 1 1 1 1 1 3 3 1 1 1 3 1 1 1 3 1 1 1 3 1
-[149] 1 3
+  [1] 3 2 2 2 3 3 3 3 2 2 3 3 2 2 3 3 3 3 3 3 3 3 3 3 3 2 3 3 3 2 2 3 3 3 2 2 3
+ [38] 3 2 3 3 2 2 3 3 2 3 2 3 3 1 1 1 1 1 1 1 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1
+ [75] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1
+[112] 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[149] 1 1
 
 Within cluster sum of squares by cluster:
-[1] 47.45019 47.35062 44.08754
- (between_SS / total_SS =  76.7 %)
+[1] 149.25899  23.15862  17.33362
+ (between_SS / total_SS =  68.2 %)
 
 Available components:
 
@@ -772,27 +776,27 @@ Available components:
 </div>
 <p>The corresponding total within-group sum of squares (<span class="math inline">\(SSW\)</span>, <code>tot.withinss</code>) is</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>kmeans.out<span class="sc">$</span>tot.withinss</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>kmeans.out<span class="sc">$</span>tot.withinss</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 138.8884</code></pre>
+<pre><code>[1] 189.7512</code></pre>
 </div>
 </div>
 <p>and the between-group sum of squares (<span class="math inline">\(SSB\)</span>, <code>betweenss</code>) is</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>kmeans.out<span class="sc">$</span>betweenss</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>kmeans.out<span class="sc">$</span>betweenss</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 457.1116</code></pre>
+<pre><code>[1] 406.2488</code></pre>
 </div>
 </div>
 <p>By comparing with the known class assignments we can assess the accuracy of <span class="math inline">\(K\)</span>-means clustering:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(L.iris, kmeans.out<span class="sc">$</span>cluster)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(L.iris, kmeans.out<span class="sc">$</span>cluster)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            
 L.iris        1  2  3
-  setosa      0 50  0
-  versicolor 11  0 39
-  virginica  36  0 14</code></pre>
+  setosa      0 17 33
+  versicolor 46  4  0
+  virginica  50  0  0</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -825,10 +829,10 @@ Figure&nbsp;4.8: Within and between group error in dependence of the number of g
 <h3 class="anchored" data-anchor-id="finite-mixture-model">Finite mixture model</h3>
 <ul>
 <li><span class="math inline">\(K\)</span> groups / classes / categories, with finite <span class="math inline">\(K\)</span> known in advance.</li>
-<li>Probability of class <span class="math inline">\(k\)</span>: <span class="math inline">\(\text{Pr}(k) = \pi_k\)</span> with <span class="math inline">\(\sum_{k=1}^K \pi_k = 1\)</span>.</li>
+<li>Probability of class <span class="math inline">\(k\)</span>: <span class="math inline">\(\operatorname{Pr}(k) = \pi_k\)</span> with <span class="math inline">\(\sum_{k=1}^K \pi_k = 1\)</span>.</li>
 <li>Each class <span class="math inline">\(k \in C= \{1, \ldots, K\}\)</span> is modelled by its own distribution <span class="math inline">\(F_k\)</span> with own parameters <span class="math inline">\(\boldsymbol \theta_k\)</span>.</li>
 <li>Density of class <span class="math inline">\(k\)</span>: <span class="math inline">\(f_k(\boldsymbol x) = f(\boldsymbol x| k)\)</span>.</li>
-<li>The conditional means and variances for each class <span class="math inline">\(k \in C\)</span> are <span class="math inline">\(\text{E}(\boldsymbol x| k) = \boldsymbol \mu_k\)</span> and <span class="math inline">\(\text{Var}(\boldsymbol x| k) = \boldsymbol \Sigma_k\)</span>.</li>
+<li>The conditional means and variances for each class <span class="math inline">\(k \in C\)</span> are <span class="math inline">\(\operatorname{E}(\boldsymbol x| k) = \boldsymbol \mu_k\)</span> and <span class="math inline">\(\operatorname{Var}(\boldsymbol x| k) = \boldsymbol \Sigma_k\)</span>.</li>
 <li>The resulting mixture density for the observed variable <span class="math inline">\(\boldsymbol x\)</span> is <span class="math display">\[
 f_{\text{mix}}(\boldsymbol x) = \sum_{k=1}^K \pi_k f_k(\boldsymbol x)
 \]</span></li>
@@ -841,16 +845,16 @@ f_{\text{mix}}(\boldsymbol x) = \sum_{k=1}^K \pi_k f_k(\boldsymbol x)
 <h3 class="anchored" data-anchor-id="total-mean-and-variance-of-a-multivariate-mixture-model">Total mean and variance of a multivariate mixture model</h3>
 <p>Using the <strong>law of total expectation</strong> we obtain the mean of the mixture density with multivariate <span class="math inline">\(\boldsymbol x\)</span> as follows: <span class="math display">\[
 \begin{split}
-\text{E}(\boldsymbol x) &amp; = \text{E}(\text{E}(\boldsymbol x| k)) \\
-            &amp; = \text{E}( \boldsymbol \mu_k ) \\
+\operatorname{E}(\boldsymbol x) &amp; = \operatorname{E}(\operatorname{E}(\boldsymbol x| k)) \\
+            &amp; = \operatorname{E}( \boldsymbol \mu_k ) \\
             &amp;= \sum_{k=1}^K \pi_k \boldsymbol \mu_k \\
             &amp;= \boldsymbol \mu_0 \\
 \end{split}
 \]</span> Note that we treat both <span class="math inline">\(\boldsymbol x\)</span> as well as <span class="math inline">\(k\)</span> as random variables.</p>
 <p>Similarly, using the <strong>law of total variance</strong> we compute the marginal variance: <span class="math display">\[
 \begin{split}
-\underbrace{\text{Var}(\boldsymbol x)}_{\text{total}} &amp; =  \underbrace{ \text{Var}( \text{E}(\boldsymbol x| k )  )}_{\text{explained / between-group}} + \underbrace{\text{E}(\text{Var}(\boldsymbol x|k))}_{\text{unexplained / expected within-group / pooled}} \\
-\boldsymbol \Sigma_0 &amp; =  \text{Var}( \boldsymbol \mu_k  ) + \text{E}( \boldsymbol \Sigma_k )  \\
+\underbrace{\operatorname{Var}(\boldsymbol x)}_{\text{total}} &amp; =  \underbrace{ \operatorname{Var}( \operatorname{E}(\boldsymbol x| k )  )}_{\text{explained / between-group}} + \underbrace{\operatorname{E}(\operatorname{Var}(\boldsymbol x|k))}_{\text{unexplained / expected within-group / pooled}} \\
+\boldsymbol \Sigma_0 &amp; =  \operatorname{Var}( \boldsymbol \mu_k  ) + \operatorname{E}( \boldsymbol \Sigma_k )  \\
                &amp; =  \sum_{k=1}^K \pi_k (\boldsymbol \mu_k - \boldsymbol \mu_0) (\boldsymbol \mu_k - \boldsymbol \mu_0)^T + \sum_{k=1}^K \pi_k \boldsymbol \Sigma_k  \\
 &amp; =  \boldsymbol \Sigma_{\text{explained}} +  \boldsymbol \Sigma_{\text{unexplained}} \\
 \end{split}
@@ -861,12 +865,12 @@ f_{\text{mix}}(\boldsymbol x) = \sum_{k=1}^K \pi_k f_k(\boldsymbol x)
 <h3 class="anchored" data-anchor-id="total-variation">Total variation</h3>
 <p>The <strong>total variation</strong> is given by the <strong>trace of the covariance matrix</strong>. The above decomposition for the total variation is <span class="math display">\[
 \begin{split}
-\text{Tr}(\boldsymbol \Sigma_0) &amp; =  \text{Tr}( \boldsymbol \Sigma_{\text{explained}} )  + \text{Tr}( \boldsymbol \Sigma_{\text{unexplained}} )  \\
-&amp; =  \sum_{k=1}^K \pi_k \text{Tr}((\boldsymbol \mu_k - \boldsymbol \mu_0) (\boldsymbol \mu_k - \boldsymbol \mu_0)^T) + \sum_{k=1}^K \pi_k \text{Tr}(\boldsymbol \Sigma_k)  \\
-&amp; =  \sum_{k=1}^K \pi_k (\boldsymbol \mu_k - \boldsymbol \mu_0)^T (\boldsymbol \mu_k - \boldsymbol \mu_0) + \sum_{k=1}^K \pi_k \text{Tr}(\boldsymbol \Sigma_k)\\
+\operatorname{Tr}(\boldsymbol \Sigma_0) &amp; =  \operatorname{Tr}( \boldsymbol \Sigma_{\text{explained}} )  + \operatorname{Tr}( \boldsymbol \Sigma_{\text{unexplained}} )  \\
+&amp; =  \sum_{k=1}^K \pi_k \operatorname{Tr}((\boldsymbol \mu_k - \boldsymbol \mu_0) (\boldsymbol \mu_k - \boldsymbol \mu_0)^T) + \sum_{k=1}^K \pi_k \operatorname{Tr}(\boldsymbol \Sigma_k)  \\
+&amp; =  \sum_{k=1}^K \pi_k (\boldsymbol \mu_k - \boldsymbol \mu_0)^T (\boldsymbol \mu_k - \boldsymbol \mu_0) + \sum_{k=1}^K \pi_k \operatorname{Tr}(\boldsymbol \Sigma_k)\\
 \end{split}
-\]</span> If the covariances are replaced by their empirical estimates we obtain the <span class="math inline">\(T=B+W\)</span> decomposition of total variation familiar from <span class="math inline">\(K\)</span>-means: <span class="math display">\[T = \text{Tr}\left( \hat{\boldsymbol \Sigma}_0 \right)  =
-\frac{1}{n} \sum_{i=1}^n (\boldsymbol x_i - \hat{\boldsymbol \mu}_0)^T (\boldsymbol x_i - \hat{\boldsymbol \mu}_0)\]</span> <span class="math display">\[B = \text{Tr}( \hat{\boldsymbol \Sigma}_{\text{explained}} ) =  \frac{1}{n} \sum_{k=1}^K n_k (\hat{\boldsymbol \mu}_k - \hat{\boldsymbol \mu}_0)^T (\hat{\boldsymbol \mu}_k - \hat{\boldsymbol \mu}_0)\]</span> <span class="math display">\[W = \text{Tr}( \hat{\boldsymbol \Sigma}_{\text{unexplained}} ) = \frac{1}{n}  \sum_{k=1}^K \, \sum_{i \in G_k} (\boldsymbol x_i -\hat{\boldsymbol \mu}_k)^T (\boldsymbol x_i -\hat{\boldsymbol \mu}_k)
+\]</span> If the covariances are replaced by their empirical estimates we obtain the <span class="math inline">\(T=B+W\)</span> decomposition of total variation familiar from <span class="math inline">\(K\)</span>-means: <span class="math display">\[T = \operatorname{Tr}\left( \hat{\boldsymbol \Sigma}_0 \right)  =
+\frac{1}{n} \sum_{i=1}^n (\boldsymbol x_i - \hat{\boldsymbol \mu}_0)^T (\boldsymbol x_i - \hat{\boldsymbol \mu}_0)\]</span> <span class="math display">\[B = \operatorname{Tr}( \hat{\boldsymbol \Sigma}_{\text{explained}} ) =  \frac{1}{n} \sum_{k=1}^K n_k (\hat{\boldsymbol \mu}_k - \hat{\boldsymbol \mu}_0)^T (\hat{\boldsymbol \mu}_k - \hat{\boldsymbol \mu}_0)\]</span> <span class="math display">\[W = \operatorname{Tr}( \hat{\boldsymbol \Sigma}_{\text{unexplained}} ) = \frac{1}{n}  \sum_{k=1}^K \, \sum_{i \in G_k} (\boldsymbol x_i -\hat{\boldsymbol \mu}_k)^T (\boldsymbol x_i -\hat{\boldsymbol \mu}_k)
 \]</span></p>
 </section>
 <section id="univariate-mixture" class="level3">
@@ -941,7 +945,7 @@ Figure&nbsp;4.11: Mixture of two bivariate normal distributions with two modes.
 <p>Assuming we know how to sample from the component densities <span class="math inline">\(f_k(\boldsymbol x)\)</span> of the mixture model it is straightforward to set up a procedure for sampling from the mixture <span class="math inline">\(f_{\text{mix}}(\boldsymbol x) = \sum_{k=1}^K \pi_k f_k(\boldsymbol x)\)</span> itself.</p>
 <p>This is done in a two-step process:</p>
 <ol type="1">
-<li><p>Draw from categorical distribution with parameter <span class="math inline">\(\boldsymbol \pi=(\pi_1, \ldots, \pi_K)^T\)</span>: <span class="math display">\[\boldsymbol z\sim \text{Cat}(\boldsymbol \pi)\]</span> Here the vector <span class="math inline">\(\boldsymbol z= (z_1, \ldots, z_K)^T\)</span> indicates a hard group 0/1 allocation, with all components <span class="math inline">\(z_{\neq k}=0\)</span> except for a single entry <span class="math inline">\(z_k=1\)</span>.</p></li>
+<li><p>Draw from categorical distribution with parameter <span class="math inline">\(\boldsymbol \pi=(\pi_1, \ldots, \pi_K)^T\)</span>: <span class="math display">\[\boldsymbol z\sim \operatorname{Cat}(\boldsymbol \pi)\]</span> Here the vector <span class="math inline">\(\boldsymbol z= (z_1, \ldots, z_K)^T\)</span> indicates a hard group 0/1 allocation, with all components <span class="math inline">\(z_{\neq k}=0\)</span> except for a single entry <span class="math inline">\(z_k=1\)</span>.</p></li>
 <li><p>Subsequently, sample from the component <span class="math inline">\(k\)</span> selected in step 1: <span class="math display">\[
 \boldsymbol x\sim F_k
 \]</span></p></li>
@@ -961,7 +965,7 @@ Figure&nbsp;4.11: Mixture of two bivariate normal distributions with two modes.
 <h3 class="anchored" data-anchor-id="observed-and-latent-variables">Observed and latent variables</h3>
 <p>When we observe data from a mixture model we collect samples <span class="math inline">\(\boldsymbol x_1, \ldots, \boldsymbol x_n\)</span>. Associated with each observed <span class="math inline">\(\boldsymbol x_i\)</span> is the corresponding underlying class allocation <span class="math inline">\(y_1, \ldots, y_n\)</span> where each <span class="math inline">\(y_i\)</span> takes on a value from <span class="math inline">\(C = \{1, \ldots, K\}\)</span>. Crucially, the class allocations <span class="math inline">\(y_i\)</span> are unknown and cannot be directly observed, thus are latent.</p>
 <ul>
-<li>The <strong>joint density</strong> for observed and unobserved variables: <span class="math display">\[f(\boldsymbol x, y) = f(\boldsymbol x| y) \text{Pr}(y) = f_y(\boldsymbol x) \pi_y\]</span></li>
+<li>The <strong>joint density</strong> for observed and unobserved variables: <span class="math display">\[f(\boldsymbol x, y) = f(\boldsymbol x| y) \operatorname{Pr}(y) = f_y(\boldsymbol x) \pi_y\]</span></li>
 </ul>
 <p>The mixture density is therefore a <strong>marginal density</strong> as it arises from the joint density <span class="math inline">\(f(\boldsymbol x, y)\)</span> by marginalising over the discrete variable <span class="math inline">\(y\)</span>.</p>
 <ul>
@@ -971,17 +975,17 @@ Figure&nbsp;4.11: Mixture of two bivariate normal distributions with two modes.
 <section id="complete-data-likelihood-and-observed-data-likelihood" class="level3">
 <h3 class="anchored" data-anchor-id="complete-data-likelihood-and-observed-data-likelihood">Complete data likelihood and observed data likelihood</h3>
 <p>If we know <span class="math inline">\(\boldsymbol y\)</span> in advance, i.e.&nbsp;if we know which sample belongs to a particular group, we can construct a <em>complete data log-likelihood</em> based on the joint distribution <span class="math inline">\(f(\boldsymbol x, y) = \pi_y f_y(\boldsymbol x)\)</span>. The log-likelihood for <span class="math inline">\(\boldsymbol \theta\)</span> given the both <span class="math inline">\(\boldsymbol X\)</span> and <span class="math inline">\(\boldsymbol y\)</span> is <span class="math display">\[
-\log L(\boldsymbol \theta| \boldsymbol X, \boldsymbol y) = \sum_{i=1}^n \log f(\boldsymbol x_i, y_i)  =  \sum_{i=1}^n  \log \left(\pi_{y_i} f_{y_i}(\boldsymbol x_i) \right)
+\ell(\boldsymbol \theta| \boldsymbol X, \boldsymbol y) = \sum_{i=1}^n \log f(\boldsymbol x_i, y_i)  =  \sum_{i=1}^n  \log \left(\pi_{y_i} f_{y_i}(\boldsymbol x_i) \right)
 \]</span></p>
 <p>On the other hand, typically we do not know <span class="math inline">\(\boldsymbol y\)</span> and therefore use the marginal or mixture density <span class="math inline">\(f(\boldsymbol x)\)</span> to construct the <em>observed data log-likelihood</em> (sometimes also called <em>incomplete data log-likelihood</em>) <span class="math inline">\(f(\boldsymbol x| \boldsymbol \theta)\)</span> as <span class="math display">\[
 \begin{split}
-\log L(\boldsymbol \theta| \boldsymbol X) &amp; =\sum_{i=1}^n \log f(\boldsymbol x_i | \boldsymbol \theta)\\
+\ell(\boldsymbol \theta| \boldsymbol X) &amp; =\sum_{i=1}^n \log f(\boldsymbol x_i | \boldsymbol \theta)\\
 &amp; = \sum_{i=1}^n \log \left( \sum_{k=1}^K \pi_k f_k(\boldsymbol x_i)  \right)\\
 \end{split}
 \]</span></p>
 <p>The <em>observed data log-likelihood</em> can also be computed from the complete data likelihood function by marginalising over <span class="math inline">\(\boldsymbol y\)</span> <span class="math display">\[
 \begin{split}
-\log L(\boldsymbol \theta| \boldsymbol X) &amp;= \log \sum_{\boldsymbol y}   L(\boldsymbol \theta| \boldsymbol X, \boldsymbol y)\\
+\ell(\boldsymbol \theta| \boldsymbol X) &amp;= \log \sum_{\boldsymbol y}   L(\boldsymbol \theta| \boldsymbol X, \boldsymbol y)\\
 &amp;= \log \sum_{y_1, \ldots, y_K}  \prod_{i=1}^n f(\boldsymbol x_i, y_i)\\
 &amp;= \log \prod_{i=1}^n  \sum_{k=1}^K f(\boldsymbol x_i, k)\\
 &amp; = \sum_{i=1}^n \log \left(  \sum_{k=1}^K f(\boldsymbol x_i, k)     \right)
@@ -998,7 +1002,7 @@ Figure&nbsp;4.11: Mixture of two bivariate normal distributions with two modes.
 <h3 class="anchored" data-anchor-id="fitting-the-mixture-model-to-the-observed-data">Fitting the mixture model to the observed data</h3>
 <p>For large sample size <span class="math inline">\(n\)</span> the standard way to fit a mixture model is to employ maximum likelihood to find the MLEs of the parameters of the mixture model.</p>
 <p>The direct way to fit a mixture model by maximum likelihood is to <strong>maximise the observed data log-likelihood function</strong> with regard to <span class="math inline">\(\boldsymbol \theta\)</span>: <span class="math display">\[
-\hat{\boldsymbol \theta}^{ML} = \underset{\boldsymbol \theta}{\arg \max}\,\, \log L(\boldsymbol \theta| \boldsymbol X)
+\hat{\boldsymbol \theta}^{ML} = \underset{\boldsymbol \theta}{\arg \max}\,\, \ell(\boldsymbol \theta| \boldsymbol X)
 \]</span></p>
 <p>Unfortunately, in practise evaluation and optimisation of the log-likelihood function can be difficult due to a number of reasons:</p>
 <ul>
@@ -1012,7 +1016,7 @@ Figure&nbsp;4.11: Mixture of two bivariate normal distributions with two modes.
 <h3 class="anchored" data-anchor-id="predicting-the-group-allocation-of-a-given-sample">Predicting the group allocation of a given sample</h3>
 <p>In probabilistic clustering the aim is to infer the latent states <span class="math inline">\(y_1, \ldots, y_n\)</span> for all observed samples <span class="math inline">\(\boldsymbol x_1, \ldots, \boldsymbol x_n\)</span>.</p>
 <p>Assuming that the mixture model is known (either in advance or after fitting it) Bayes’ theorem allows predict the probability that an observation <span class="math inline">\(\boldsymbol x_i\)</span> falls in group <span class="math inline">\(k \in \{1, \ldots, K\}\)</span>: <span class="math display">\[
-q_i(k) = \text{Pr}(k | \boldsymbol x_i) = \frac{\pi_k f_k(\boldsymbol x_i ) }{ f(\boldsymbol x_i)}
+q_i(k) = \operatorname{Pr}(k | \boldsymbol x_i) = \frac{\pi_k f_k(\boldsymbol x_i ) }{ f(\boldsymbol x_i)}
 \]</span> Thus, for each of the <span class="math inline">\(n\)</span> samples we get a probability mass function over the <span class="math inline">\(K\)</span> classes with <span class="math inline">\(\sum_{k=1}^K q_i(k)=1\)</span>.</p>
 <p>The posterior probabilities in <span class="math inline">\(q_i(k)\)</span> provide a so-called <em>soft assignment</em> of the sample <span class="math inline">\(\boldsymbol x_i\)</span> to all classes rather than a 0/1 <em>hard assignment</em> to a specific class (as for example in the <span class="math inline">\(K\)</span>-means algorithm).</p>
 <p>To obtain at a hard clustering and to infer the most probable latent state we select the class with the highest probability <span class="math display">\[
@@ -1028,8 +1032,8 @@ y_i =\underset{k}{\arg \max}\,\,q_i(k)
 <h3 class="anchored" data-anchor-id="choosing-the-number-of-classes">Choosing the number of classes</h3>
 <p>In an application of a GMM we need to select a suitable value for <span class="math inline">\(K\)</span>, i.e.&nbsp;the number of classes.</p>
 <p>Since GMMs operate in a likelihood framework we can use penalised likelihood model selection criteria to choose among different models (i.e.&nbsp;GMMs with different numbers of classes).</p>
-<p>The most popular choices are AIC (Akaike Information Criterion) and BIC (Bayesian Information criterion) defined as follows: <span class="math display">\[\text{AIC}= -2 \log L + 2 K \]</span> <span class="math display">\[\text{BIC}= - 2 \log L +K \log(n)\]</span></p>
-<p>In order to choose a suitable model we evaluate different models with different <span class="math inline">\(K\)</span> and then choose the model that minimises <span class="math inline">\(\text{AIC}\)</span> or <span class="math inline">\(\text{BIC}\)</span></p>
+<p>The most popular choices are AIC (Akaike Information Criterion) and BIC (Bayesian Information criterion) defined as follows: <span class="math display">\[\operatorname{AIC}= -2 \log L + 2 K \]</span> <span class="math display">\[\operatorname{BIC}= - 2 \log L +K \log(n)\]</span></p>
+<p>In order to choose a suitable model we evaluate different models with different <span class="math inline">\(K\)</span> and then choose the model that minimises <span class="math inline">\(\operatorname{AIC}\)</span> or <span class="math inline">\(\operatorname{BIC}\)</span></p>
 <p>Note that in both criteria more complex models with more parameters (in this case groups) are penalised over simpler models in order to prevent overfitting.</p>
 <p>Another way of choosing optimal numbers of clusters is by cross-validation (see later chapter on supervised learning).</p>
 </section>
@@ -1038,13 +1042,13 @@ y_i =\underset{k}{\arg \max}\,\,q_i(k)
 <p>We now explore the application of Gaussian mixture models to the Iris flower data set we also investigated with PCA and K-means.</p>
 <p>First, we fit a GMM with 3 clusters, using the R software “mclust” <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(iris)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(iris)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>X.iris <span class="ot">=</span> <span class="fu">scale</span>((iris[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]), <span class="at">scale=</span><span class="cn">TRUE</span>) <span class="co"># center and standardise</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>L.iris <span class="ot">=</span> iris[, <span class="dv">5</span>]</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"mclust"</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>gmm3 <span class="ot">=</span> <span class="fu">Mclust</span>(X.iris, <span class="at">G=</span><span class="dv">3</span>, <span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(gmm3, <span class="at">what=</span><span class="st">"classification"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(gmm3, <span class="at">what=</span><span class="st">"classification"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mclustfit" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="t">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1060,7 +1064,7 @@ Figure&nbsp;4.12: Mclust fit of mixture model to the iris flower data.
 </div>
 <p>The “mclust” software has used the following model when fitting the mixture:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>gmm3<span class="sc">$</span>modelName</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>gmm3<span class="sc">$</span>modelName</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "VVV"</code></pre>
 </div>
@@ -1068,7 +1072,7 @@ Figure&nbsp;4.12: Mclust fit of mixture model to the iris flower data.
 <p>Here “VVV” is the name used by the “mclust” software for a model allowing for an individual unrestricted covariance matrix <span class="math inline">\(\boldsymbol \Sigma_k\)</span> for each class <span class="math inline">\(k\)</span>.</p>
 <p>This GMM has a substantially lower misclassification error compared to <span class="math inline">\(K\)</span>-means with the same number of clusters:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(gmm3<span class="sc">$</span>classification, L.iris)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(gmm3<span class="sc">$</span>classification, L.iris)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   L.iris
     setosa versicolor virginica
@@ -1077,8 +1081,8 @@ Figure&nbsp;4.12: Mclust fit of mixture model to the iris flower data.
   3      0          5        50</code></pre>
 </div>
 </div>
-<p>Note that in “mclust” the BIC criterion is defined with the opposite sign (<span class="math inline">\(\text{BIC}_{\text{mclust}} = 2 \log L -K \log(n)\)</span>), thus we need to find the <em>maximum</em> value rather than the smallest value.</p>
-<p>If we compute BIC for various numbers of groups we find that the model with the best <span class="math inline">\(\text{BIC}_{\text{mclust}}\)</span> is a model with 2 clusters but the model with 3 cluster has nearly as good a BIC:</p>
+<p>Note that in “mclust” the BIC criterion is defined with the opposite sign (<span class="math inline">\(\operatorname{BIC}_{\text{mclust}} = 2 \log L -K \log(n)\)</span>), thus we need to find the <em>maximum</em> value rather than the smallest value.</p>
+<p>If we compute BIC for various numbers of groups we find that the model with the best <span class="math inline">\(\operatorname{BIC}_{\text{mclust}}\)</span> is a model with 2 clusters but the model with 3 cluster has nearly as good a BIC:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-mclustbic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="t">
@@ -1126,16 +1130,16 @@ This may be derived from some prior information, e.g., from running <span class=
 q_i(k)^{(b+1)} \leftarrow \frac{ \hat{\pi}_k^{(b)} f_k(\boldsymbol x_i | \hat{\boldsymbol \theta}^{(b)})    }{  f(\boldsymbol x_i |\hat{\boldsymbol \theta}^{(b)} )  }
 \]</span> Note that to obtain <span class="math inline">\(q_i(k)^{(b+1)}\)</span> the current estimate <span class="math inline">\(\hat{\boldsymbol \theta}^{(b)}\)</span> of the parameters of the mixture model is required.</p></li>
 <li><p>Part B: Construct the <em>expected</em> complete data log-likelihood function for <span class="math inline">\(\boldsymbol \theta\)</span> using the soft allocations <span class="math inline">\(q_i(k)^{(b+1)}\)</span> collected in the matrix <span class="math inline">\(\boldsymbol Q^{(b+1)}\)</span>: <span class="math display">\[
-G(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)} ) = \sum_{i=1}^n \sum_{k=1}^K q_i(k)^{(b+1)}  \log \left( \pi_k f_k(\boldsymbol x_i) \right)
-\]</span> Note that in the case that the soft allocations <span class="math inline">\(\boldsymbol Q^{(b+1)}\)</span> turn into hard 0/1 allocations then <span class="math inline">\(G(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)})\)</span> becomes equivalent to the complete data log-likelihood.</p></li>
+\ell(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)} ) = \sum_{i=1}^n \sum_{k=1}^K q_i(k)^{(b+1)}  \log \left( \pi_k f_k(\boldsymbol x_i) \right)
+\]</span> Note that in the case that the soft allocations <span class="math inline">\(\boldsymbol Q^{(b+1)}\)</span> turn into hard 0/1 allocations then <span class="math inline">\(\ell(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)})\)</span> becomes equivalent to the complete data log-likelihood.</p></li>
 </ul>
 <ol start="3" type="1">
 <li><p><strong>M “maximisation” step</strong> — Maximise the expected complete data log-likelihood to update the estimates of mixture model parameters: <span class="math display">\[
-\hat{\boldsymbol \theta}^{(b+1)} \leftarrow \arg \max_{\boldsymbol \theta}  G(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)} )
+\hat{\boldsymbol \theta}^{(b+1)} \leftarrow \arg \max_{\boldsymbol \theta}  \ell(\boldsymbol \theta| \boldsymbol X, \boldsymbol Q^{(b+1)} )
 \]</span></p></li>
 <li><p>Continue with 2) “E” Step until the series <span class="math inline">\(\hat{\boldsymbol \theta}^{(1)}, \hat{\boldsymbol \theta}^{(2)}, \hat{\boldsymbol \theta}^{(3)}, \ldots\)</span> has converged.</p></li>
 </ol>
-<p>Crucially, maximisation of the expected complete data log-likelihood is typically much easier than maximisation of the observed data log-likelihood, and in many cases even analytically tractable, which is why in this case the EM algorithm is often preferred over direct maximisation of the observed data log-likelihood.</p>
+<p>Crucially, maximisation of the expected complete data log-likelihood is typically much easier than maximisation of the observed data log-likelihood, and in many cases (exponential families) even analytically tractable, which is why in this case the EM algorithm is often preferred over direct maximisation of the observed data log-likelihood.</p>
 <p>Note that to avoid singularities in the expected log-likelihood function we may need to adopt regularisation (i.e.&nbsp;penalised maximum likelihood or Bayesian learning) for estimating the parameters in the M-step.</p>
 </section>
 <section id="em-algorithm-for-multivariate-normal-mixture-model" class="level3">
@@ -1153,7 +1157,7 @@ q_i(k)^{(b+1)} = \frac{ \hat{\pi}_k^{(b)} N(\boldsymbol x_i | \hat{\boldsymbol \
 n_k^{(b+1)} = \sum_{i=1}^n q_i(k)^{(b+1)}
 \]</span> Note this is not necessarily an integer because of the soft allocations of samples to groups.</p>
 <p>The expected complete data log-likelihood becomes: <span class="math display">\[
-G(\pi_1, \ldots \pi_K,\boldsymbol \mu_1, \ldots, \boldsymbol \mu_K,  \boldsymbol \Sigma_1, \ldots, \boldsymbol \Sigma_K | \boldsymbol X, \boldsymbol Q^{(b+1)} ) =
+\ell(\pi_1, \ldots \pi_K,\boldsymbol \mu_1, \ldots, \boldsymbol \mu_K,  \boldsymbol \Sigma_1, \ldots, \boldsymbol \Sigma_K | \boldsymbol X, \boldsymbol Q^{(b+1)} ) =
 \sum_{i=1}^n \sum_{k=1}^K q_i(k)^{(b+1)}  \log \left( \pi_k f_k(\boldsymbol x_i) \right)
 \]</span> with <span class="math display">\[
 \log \left( \pi_k f_k(\boldsymbol x_i) \right) =  -\frac{1}{2} (\boldsymbol x-\boldsymbol \mu_k)^T \boldsymbol \Sigma_k^{-1} (\boldsymbol x-\boldsymbol \mu_k) -\frac{1}{2} \log \det(\boldsymbol \Sigma_k) +\log(\pi_k)
@@ -1209,16 +1213,16 @@ y_i &amp;= \underset{k}{\arg \max} \log( q_i(k) ) \\
 <li>why the expected observed log-likelihood needs to be maximised rather than, e.g., the observed log-likelihood with hard allocations, and</li>
 <li>that applying the EM algorithm versus directly maximising the marginal likelihood both lead to the same fitted mixture model.</li>
 </ol>
-<p>Intriguingly, both these aspects of the EM algorithm are easiest to understand from an entropy point of view, i.e.&nbsp;considering the entropy foundations of maximum likelihood and Bayesian learning — for details see <a href="https://strimmerlab.github.io/publications/lecture-notes/MATH27720-stats2/">MATH27720 Statistics 2</a>. Specifically, the reason for the need of using expectation is the link between likelihood and cross-entropy (which also is defined as expectation). Furthermore, the EM algorithm is an example of using an ELBO (“evidence lower bound”) to successively approximate the maximised marginal log-likelihood, with the bound only getting better in each step.</p>
+<p>Intriguingly, both these aspects of the EM algorithm are easiest to understand from an entropy point of view, i.e.&nbsp;considering the entropy foundations of maximum likelihood and Bayesian learning — for details see <a href="https://strimmerlab.github.io/publications/lecture-notes/MATH27720-stats2/">MATH27720 Statistics 2</a>. Specifically, the reason for the need of using expectation is the link between likelihood and mean log-loss (which also is defined as expectation). Furthermore, the EM algorithm is an example of using an ELBO (“evidence lower bound”) to successively approximate the maximised marginal log-likelihood, with the bound only getting better in each step.</p>
 <p>First, recall that the method of maximum likelihood results from minimising the KL divergence between an empirical distribution <span class="math inline">\(Q_{\boldsymbol x}\)</span> representing the observations <span class="math inline">\(\boldsymbol x_1, \ldots, \boldsymbol x_n\)</span> and the model family <span class="math inline">\(F_{\boldsymbol x}^{\boldsymbol \theta}\)</span> with parameters <span class="math inline">\(\boldsymbol \theta\)</span>: <span class="math display">\[
 \hat{\boldsymbol \theta}^{ML} =  \underset{\boldsymbol \theta}{\arg \min}\,\, D_{\text{KL}}(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta})
-\]</span> The KL divergence decomposes into a cross-entropy and an entropy part <span class="math display">\[
-D_{\text{KL}}(Q_{\boldsymbol x}, F_{\boldsymbol \theta}) = H(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta})- H(Q_{\boldsymbol x})
+\]</span> The KL divergence decomposes into a risk (mean log-loss) part and an entropy part <span class="math display">\[
+D_{\text{KL}}(Q_{\boldsymbol x}, F_{\boldsymbol \theta}) = R(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta})- H(Q_{\boldsymbol x})
 \]</span> hence minimising the KL divergence with regard to <span class="math inline">\(\boldsymbol \theta\)</span> is the same as maximising the function <span class="math display">\[
 \begin{split}
--n H(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta}) &amp;= n \text{E}_{Q_{\boldsymbol x}}( \log f(\boldsymbol x| \boldsymbol \theta)  ) \\
+-n R(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta}) &amp;= n \operatorname{E}_{Q_{\boldsymbol x}}( \log f(\boldsymbol x| \boldsymbol \theta)  ) \\
 &amp;= \sum_{i=1}^n  \log f(\boldsymbol x_i | \boldsymbol \theta)\\
-&amp;= \log L(\boldsymbol \theta| \boldsymbol X)\\
+&amp;= \ell(\boldsymbol \theta| \boldsymbol X)\\
 \end{split}
 \]</span> which is indeed the observed data log-likelihood for <span class="math inline">\(\boldsymbol \theta\)</span>.</p>
 <p>Second, we recall the chain rule for the KL divergence. Specifically, the KL divergence for the joint model forms an upper bound of the KL divergence for the marginal model: <span class="math display">\[
@@ -1233,9 +1237,9 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
 <li><p>“M” Step: While keeping <span class="math inline">\(Q_{y| \boldsymbol x}\)</span> fixed the joint KL divergence is further minimised with regard to <span class="math inline">\(\boldsymbol \theta\)</span>. This is equivalent to maximising the function <span class="math inline">\(\sum_{k=1}^K \sum_{i=1}^n q(k | \boldsymbol x_i)  \log f(\boldsymbol x_i, k| \boldsymbol \theta)\)</span> which is indeed the expected complete data log-likelihood.</p></li>
 </ol>
 <p>Thus in the “E” step the first argument in the KL divergence is optimised (“I” projection) and in the “M” step it is the second argument that is optimised (“M” projection). In both steps the joint KL divergence always decreases and never increases. Furthermore, at the end of “E” step the joint KL divergence equals the marginal KL divergence. Thus, this procedure implicitly minimises the marginal KL divergence as well, and hence EM maximises the marginal log-likelihood.</p>
-<p>An alternative way to look at the EM algorithm is in terms of cross-entropy. Using <span class="math inline">\(H( Q_{\boldsymbol x,y}) = H(Q_{\boldsymbol x}) + H(Q_{y| \boldsymbol x} )\)</span> we can rewrite the above upper bound for the joint KL divergence as an equivalent lower bound for <span class="math inline">\(n\)</span> times the negative marginal cross-entropy: <span class="math display">\[
+<p>An alternative way to look at the EM algorithm is in terms of mean log-loss. Using <span class="math inline">\(H( Q_{\boldsymbol x,y}) = H(Q_{\boldsymbol x}) + H(Q_{y| \boldsymbol x} )\)</span> we can rewrite the above upper bound for the joint KL divergence as an equivalent lower bound for <span class="math inline">\(n\)</span> times the negative marginal mean log-loss: <span class="math display">\[
 \begin{split}
-- n H(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta}) &amp;= \underbrace{ -n  H(Q_{\boldsymbol x} Q_{y| \boldsymbol x} , F_{\boldsymbol x, y}^{\boldsymbol \theta})  + n H(Q_{y| \boldsymbol x} )}_{\text{lower bound, ELBO}}  + \underbrace{ n D_{\text{KL}}(Q_{y| \boldsymbol x} , F_{y|\boldsymbol x}^{\boldsymbol \theta})}_{\geq 0}\\
+- n R(Q_{\boldsymbol x}, F_{\boldsymbol x}^{\boldsymbol \theta}) &amp;= \underbrace{ -n  R(Q_{\boldsymbol x} Q_{y| \boldsymbol x} , F_{\boldsymbol x, y}^{\boldsymbol \theta})  + n H(Q_{y| \boldsymbol x} )}_{\text{lower bound, ELBO}}  + \underbrace{ n D_{\text{KL}}(Q_{y| \boldsymbol x} , F_{y|\boldsymbol x}^{\boldsymbol \theta})}_{\geq 0}\\
 &amp; \geq {\cal F}\left( Q_{\boldsymbol x}, Q_{y| \boldsymbol x},  F_{\boldsymbol x, y}^{\boldsymbol \theta}\right)\\
 \end{split}
 \]</span> The lower bound is known as the “ELBO” (“evidence lower bound”). Then the EM algorithm arises by iteratively maximising the ELBO <span class="math inline">\(\cal F\)</span> with regard to <span class="math inline">\(Q_{y| \boldsymbol x}\)</span> (“E” step”) and <span class="math inline">\(\boldsymbol \theta\)</span> (“M” step).</p>
@@ -1312,13 +1316,14 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1338,7 +1343,8 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1347,8 +1353,69 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1362,6 +1429,7 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1406,44 +1474,54 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1542,7 +1620,10 @@ D_{\text{KL}}(Q_{\boldsymbol x,y} , F_{\boldsymbol x, y}^{\boldsymbol \theta}) &
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./03-transformations.html" class="pagination-link" aria-label="Transformations and dimension reduction">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Transformations and dimension reduction</span></span>

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>1&nbsp; Multivariate random variables – Multivariate Statistics and Machine Learning</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -54,14 +59,15 @@ div.csl-indent {
 <link href="./00-preface.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c63e616a2164fee75212f002d4510366.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-af428fc371d0c56598214e0b22fb00bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -91,7 +97,7 @@ div.csl-indent {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -104,7 +110,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -122,17 +128,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-multivariate.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Multivariate random variables</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-multivariate.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Multivariate random variables</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -143,7 +149,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Multivariate Statistics and Machine Learning</a> 
@@ -218,13 +224,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-further-study.html" class="sidebar-item-text sidebar-link">
@@ -239,7 +242,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -272,7 +275,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -316,11 +319,11 @@ window.Quarto = {
 </section>
 <section id="univariate-vs.-multivariate-random-variables" class="level3">
 <h3 class="anchored" data-anchor-id="univariate-vs.-multivariate-random-variables">Univariate vs.&nbsp;multivariate random variables</h3>
-<p>Univariate random variable (dimension <span class="math inline">\(d=1\)</span>): <span class="math display">\[x \sim F\]</span> where <span class="math inline">\(x\)</span> is a <strong>scalar</strong> and <span class="math inline">\(F\)</span> is the distribution. <span class="math inline">\(\text{E}(x) = \mu\)</span> denotes the mean and <span class="math inline">\(\text{Var}(x) = \sigma^2\)</span> the variance of <span class="math inline">\(x\)</span>.</p>
+<p>Univariate random variable (dimension <span class="math inline">\(d=1\)</span>): <span class="math display">\[x \sim F\]</span> where <span class="math inline">\(x\)</span> is a <strong>scalar</strong> and <span class="math inline">\(F\)</span> is the distribution. <span class="math inline">\(\operatorname{E}(x) = \mu\)</span> denotes the mean and <span class="math inline">\(\operatorname{Var}(x) = \sigma^2\)</span> the variance of <span class="math inline">\(x\)</span>.</p>
 <p>Multivariate random <strong>vector</strong> of dimension <span class="math inline">\(d\)</span>: <span class="math display">\[\boldsymbol x= (x_1, x_2,...,x_d)^T  \sim F\]</span></p>
 <p><span class="math inline">\(\boldsymbol x\)</span> is <strong>vector</strong> valued random variable.</p>
 <p>The vector <span class="math inline">\(\boldsymbol x\)</span> is column vector (=matrix of size <span class="math inline">\(d \times 1\)</span>). Its components <span class="math inline">\(x_1, x_2,...,x_d\)</span> are univariate random variables. The dimension <span class="math inline">\(d\)</span> is also often denoted by <span class="math inline">\(p\)</span> or <span class="math inline">\(q\)</span>.</p>
-<p>Note that for simplicity of notation we use the same symbol to denote the random variable and its elementary outcomes (in particular we don’t use capitalisation to indicate a random variable). This convention greatly facilitates working with random vectors and matrices and follows, e.g., the classic multivariate statistics textbook by <span class="citation" data-cites="MKB1979">Mardia, Kent, and Bibby (<a href="bibliography.html#ref-MKB1979" role="doc-biblioref">1979</a>)</span>. If a quantity is random we will always specify this explicitly in the context.</p>
+<p>Note that for simplicity of notation we use the same symbol to denote the random variable and its elementary outcomes (in particular we don’t use capitalisation to indicate a random variable). This convention greatly facilitates working with random vectors and matrices and follows, e.g., the classic multivariate statistics textbook by <span class="citation" data-cites="MKB1979">Mardia et al. (<a href="bibliography.html#ref-MKB1979" role="doc-biblioref">1979</a>)</span>. If a quantity is random we will always specify this explicitly in the context.</p>
 </section>
 <section id="multivariate-data" class="level3">
 <h3 class="anchored" data-anchor-id="multivariate-data">Multivariate data</h3>
@@ -354,11 +357,11 @@ window.Quarto = {
 </section>
 <section id="mean-of-a-random-vector" class="level3">
 <h3 class="anchored" data-anchor-id="mean-of-a-random-vector">Mean of a random vector</h3>
-<p>The mean / expectation of a random vector with dimensions <span class="math inline">\(d\)</span> is also a vector with dimensions <span class="math inline">\(d\)</span>: <span class="math display">\[\text{E}(\boldsymbol x) = \boldsymbol \mu= \begin{pmatrix}
-    \text{E}(x_1)       \\
-    \text{E}(x_2)       \\
+<p>The mean / expectation of a random vector with dimensions <span class="math inline">\(d\)</span> is also a vector with dimensions <span class="math inline">\(d\)</span>: <span class="math display">\[\operatorname{E}(\boldsymbol x) = \boldsymbol \mu= \begin{pmatrix}
+    \operatorname{E}(x_1)       \\
+    \operatorname{E}(x_2)       \\
     \vdots \\
-    \text{E}(x_d)
+    \operatorname{E}(x_d)
 \end{pmatrix} = \left( \begin{array}{l}
     \mu_1       \\
     \mu_2       \\
@@ -369,12 +372,12 @@ window.Quarto = {
 <section id="variance-of-a-random-vector" class="level3">
 <h3 class="anchored" data-anchor-id="variance-of-a-random-vector">Variance of a random vector</h3>
 <p>Recall the definition of mean and variance for a univariate random variable:</p>
-<p><span class="math display">\[\text{E}(x) = \mu\]</span></p>
-<p><span class="math display">\[\text{Var}(x) = \sigma^2 = \text{E}( (x-\mu)^2 )=\text{E}( (x-\mu)(x-\mu) ) = \text{E}(x^2)-\mu^2\]</span></p>
+<p><span class="math display">\[\operatorname{E}(x) = \mu\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(x) = \sigma^2 = \operatorname{E}( (x-\mu)^2 )=\operatorname{E}( (x-\mu)(x-\mu) ) = \operatorname{E}(x^2)-\mu^2\]</span></p>
 <p>Definition of <strong>variance of a random vector:</strong></p>
-<p><span class="math display">\[\text{Var}(\boldsymbol x) = \underbrace{\boldsymbol \Sigma}_{d\times d} =
-\text{E}\left(\underbrace{(\boldsymbol x-\boldsymbol \mu)}_{d\times 1} \underbrace{(\boldsymbol x-\boldsymbol \mu)^T}_{1\times d} \right)
-= \text{E}(\boldsymbol x\boldsymbol x^T)-\boldsymbol \mu\boldsymbol \mu^T\]</span></p>
+<p><span class="math display">\[\operatorname{Var}(\boldsymbol x) = \underbrace{\boldsymbol \Sigma}_{d\times d} =
+\operatorname{E}\left(\underbrace{(\boldsymbol x-\boldsymbol \mu)}_{d\times 1} \underbrace{(\boldsymbol x-\boldsymbol \mu)^T}_{1\times d} \right)
+= \operatorname{E}(\boldsymbol x\boldsymbol x^T)-\boldsymbol \mu\boldsymbol \mu^T\]</span></p>
 <p>The variance of a random vector is, therefore, <strong>not</strong> a vector but a <strong>matrix</strong>!</p>
 <p><span class="math display">\[\boldsymbol \Sigma= (\sigma_{ij}) = \underbrace{\begin{pmatrix}
     \sigma_{11} &amp; \dots &amp; \sigma_{1d}\\
@@ -387,8 +390,8 @@ window.Quarto = {
 <ol type="1">
 <li><span class="math inline">\(\boldsymbol \Sigma\)</span> is real valued: <span class="math inline">\(\sigma_{ij} \in \mathbb{R}\)</span></li>
 <li><span class="math inline">\(\boldsymbol \Sigma\)</span> is symmetric: <span class="math inline">\(\sigma_{ij} = \sigma_{ji}\)</span></li>
-<li>The diagonal of <span class="math inline">\(\boldsymbol \Sigma\)</span> contains <span class="math inline">\(\sigma_{ii} = \text{Var}(x_i) = \sigma_i^2\)</span>, i.e.&nbsp;the variances of the components of <span class="math inline">\(\boldsymbol x\)</span>.</li>
-<li>Off-diagonal elements <span class="math inline">\(\sigma_{ij} = \text{Cov}(x_i,x_j)\)</span> represent linear dependencies among the <span class="math inline">\(x_i\)</span>. <span class="math inline">\(\Longrightarrow\)</span> linear regression, correlation</li>
+<li>The diagonal of <span class="math inline">\(\boldsymbol \Sigma\)</span> contains <span class="math inline">\(\sigma_{ii} = \operatorname{Var}(x_i) = \sigma_i^2\)</span>, i.e.&nbsp;the variances of the components of <span class="math inline">\(\boldsymbol x\)</span>.</li>
+<li>Off-diagonal elements <span class="math inline">\(\sigma_{ij} = \operatorname{Cov}(x_i,x_j)\)</span> represent linear dependencies among the <span class="math inline">\(x_i\)</span>. <span class="math inline">\(\Longrightarrow\)</span> linear regression, correlation</li>
 </ol>
 <div id="tbl-numelemcovmat" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -448,9 +451,9 @@ Table&nbsp;1.1: Number of distinct elements in a covariance matrix.
 \end{pmatrix}\]</span> contains the corresponding eigenvalues <span class="math inline">\(\lambda_i\)</span>.</p>
 <p>Importantly, the eigenvalues of a covariance matrix are not only real-valued but are by construction further constrained to be non-negative. This can be seen by computing the quadratic form <span class="math inline">\(\boldsymbol z^T  \boldsymbol \Sigma\boldsymbol z\)</span> where <span class="math inline">\(\boldsymbol z\)</span> is a non-random vector. For any non-zero <span class="math inline">\(\boldsymbol z\)</span> <span class="math display">\[
 \begin{split}
-\boldsymbol z^T  \boldsymbol \Sigma\boldsymbol z&amp; = \boldsymbol z^T \text{E}\left(  (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T  \right) \boldsymbol z\\
-&amp; =  \text{E}\left( \boldsymbol z^T (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T \boldsymbol z\right) \\
-&amp; =  \text{E}\left( \left( \boldsymbol z^T (\boldsymbol x-\boldsymbol \mu) \right)^2 \right) \geq 0 \, .\\
+\boldsymbol z^T  \boldsymbol \Sigma\boldsymbol z&amp; = \boldsymbol z^T \operatorname{E}\left(  (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T  \right) \boldsymbol z\\
+&amp; =  \operatorname{E}\left( \boldsymbol z^T (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T \boldsymbol z\right) \\
+&amp; =  \operatorname{E}\left( \left( \boldsymbol z^T (\boldsymbol x-\boldsymbol \mu) \right)^2 \right) \geq 0 \, .\\
 \end{split}
 \]</span> Furthermore, with <span class="math inline">\(\boldsymbol y= \boldsymbol U^T \boldsymbol z\)</span> we get <span class="math display">\[
 \begin{split}
@@ -462,12 +465,12 @@ Table&nbsp;1.1: Number of distinct elements in a covariance matrix.
 </section>
 <section id="joint-covariance-matrix" class="level3">
 <h3 class="anchored" data-anchor-id="joint-covariance-matrix">Joint covariance matrix</h3>
-<p>Assume we have random vector <span class="math inline">\(\boldsymbol z\)</span> with mean <span class="math inline">\(\text{E}(\boldsymbol z) = \boldsymbol \mu_{\boldsymbol z}\)</span> and covariance matrix <span class="math inline">\(\text{Var}(\boldsymbol z) = \boldsymbol \Sigma_{\boldsymbol z}\)</span>.</p>
+<p>Assume we have random vector <span class="math inline">\(\boldsymbol z\)</span> with mean <span class="math inline">\(\operatorname{E}(\boldsymbol z) = \boldsymbol \mu_{\boldsymbol z}\)</span> and covariance matrix <span class="math inline">\(\operatorname{Var}(\boldsymbol z) = \boldsymbol \Sigma_{\boldsymbol z}\)</span>.</p>
 <p>Often it makes sense to partion the components of <span class="math inline">\(\boldsymbol z\)</span> into two groups <span class="math display">\[
 \boldsymbol z= \begin{pmatrix} \boldsymbol x\\ \boldsymbol y\end{pmatrix}
 \]</span> This induces a corresponding partition in the expectation <span class="math display">\[
 \boldsymbol \mu_{\boldsymbol z} =  \begin{pmatrix} \boldsymbol \mu_{\boldsymbol x} \\ \boldsymbol \mu_{\boldsymbol y} \end{pmatrix}
-\]</span> where <span class="math inline">\(\text{E}(\boldsymbol x) = \boldsymbol \mu_{\boldsymbol x}\)</span> and <span class="math inline">\(\text{E}(\boldsymbol y) = \boldsymbol \mu_{\boldsymbol y}\)</span>.</p>
+\]</span> where <span class="math inline">\(\operatorname{E}(\boldsymbol x) = \boldsymbol \mu_{\boldsymbol x}\)</span> and <span class="math inline">\(\operatorname{E}(\boldsymbol y) = \boldsymbol \mu_{\boldsymbol y}\)</span>.</p>
 <p>Furthermore, the joint covariance matrix for <span class="math inline">\(\boldsymbol x\)</span> and <span class="math inline">\(\boldsymbol y\)</span> can then be written as <span class="math display">\[
 \boldsymbol \Sigma_{\boldsymbol z} =
 \begin{pmatrix}
@@ -475,8 +478,8 @@ Table&nbsp;1.1: Number of distinct elements in a covariance matrix.
 \boldsymbol \Sigma_{\boldsymbol y\boldsymbol x} &amp; \boldsymbol \Sigma_{\boldsymbol y} \\
 \end{pmatrix}
 \]</span> It contains the within-group group covariance matrices <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x}\)</span> and <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol y}\)</span> as diagonal elements and the cross-covariance matrix <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x\boldsymbol y} = \boldsymbol \Sigma_{\boldsymbol y\boldsymbol x}^T\)</span> as off-diagonal element.</p>
-<p>Note that the cross-covariance matrix <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}\)</span> is rectangular and not symmetric. We also write <span class="math inline">\(\text{Cov}(\boldsymbol x, \boldsymbol y) = \boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}\)</span> and we can define cross-covariance directly by <span class="math display">\[
-\text{Cov}(\boldsymbol x, \boldsymbol y) = \text{E}\left( (\boldsymbol x- \boldsymbol \mu_{\boldsymbol x}) ( \boldsymbol y- \boldsymbol \mu_{\boldsymbol y} )^T \right) = \text{E}(\boldsymbol x\boldsymbol y^T)-\boldsymbol \mu_{\boldsymbol x} \boldsymbol \mu_{\boldsymbol y}^T
+<p>Note that the cross-covariance matrix <span class="math inline">\(\boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}\)</span> is rectangular and not symmetric. We also write <span class="math inline">\(\operatorname{Cov}(\boldsymbol x, \boldsymbol y) = \boldsymbol \Sigma_{\boldsymbol x\boldsymbol y}\)</span> and we can define cross-covariance directly by <span class="math display">\[
+\operatorname{Cov}(\boldsymbol x, \boldsymbol y) = \operatorname{E}\left( (\boldsymbol x- \boldsymbol \mu_{\boldsymbol x}) ( \boldsymbol y- \boldsymbol \mu_{\boldsymbol y} )^T \right) = \operatorname{E}(\boldsymbol x\boldsymbol y^T)-\boldsymbol \mu_{\boldsymbol x} \boldsymbol \mu_{\boldsymbol y}^T
 \]</span></p>
 </section>
 <section id="quantities-related-to-the-covariance-matrix" class="level3">
@@ -484,8 +487,8 @@ Table&nbsp;1.1: Number of distinct elements in a covariance matrix.
 <section id="correlation-matrix-boldsymbol-p" class="level4">
 <h4 class="anchored" data-anchor-id="correlation-matrix-boldsymbol-p">Correlation matrix <span class="math inline">\(\boldsymbol P\)</span></h4>
 <p>The correlation matrix <span class="math inline">\(\boldsymbol P\)</span> (= upper case greek “rho”) is the standardised covariance matrix</p>
-<p><span class="math display">\[\rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_{ii}\sigma_{jj}}}=\text{Cor}(x_i,x_j)\]</span></p>
-<p><span class="math display">\[\rho_{ii} = 1 = \text{Cor}(x_i,x_i)\]</span></p>
+<p><span class="math display">\[\rho_{ij} = \frac{\sigma_{ij}}{\sqrt{\sigma_{ii}\sigma_{jj}}}=\operatorname{Cor}(x_i,x_j)\]</span></p>
+<p><span class="math display">\[\rho_{ii} = 1 = \operatorname{Cor}(x_i,x_i)\]</span></p>
 <p><span class="math display">\[ \boldsymbol P= (\rho_{ij}) = \begin{pmatrix}
     1 &amp; \dots &amp; \rho_{1d}\\
      \vdots &amp; \ddots &amp; \vdots \\
@@ -546,7 +549,7 @@ If any <span class="math inline">\(\lambda_i = 0\)</span> then <span class="math
 <h4 class="anchored" data-anchor-id="total-variation-and-generalised-variance">Total variation and generalised variance</h4>
 <p>To summarise the covariance matrix <span class="math inline">\(\boldsymbol \Sigma\)</span> in a single scalar value there are two commonly used measures:</p>
 <ul>
-<li><strong>total variation</strong>: <span class="math inline">\(\text{Tr}(\boldsymbol \Sigma) = \sum_{i=1}^d \lambda_i\)</span></li>
+<li><strong>total variation</strong>: <span class="math inline">\(\operatorname{Tr}(\boldsymbol \Sigma) = \sum_{i=1}^d \lambda_i\)</span></li>
 <li><strong>generalised variance</strong>: <span class="math inline">\(\det(\boldsymbol \Sigma) = \prod_{i=1}^d \lambda_i\)</span></li>
 </ul>
 <p>The generalised variance <span class="math inline">\(\det(\boldsymbol \Sigma)\)</span> is also known as the volume of <span class="math inline">\(\boldsymbol \Sigma\)</span>.</p>
@@ -561,8 +564,8 @@ If any <span class="math inline">\(\lambda_i = 0\)</span> then <span class="math
 <p>Among the most commonly used multivariate distributions are:</p>
 <ul>
 <li>The <strong>multivariate normal distribution</strong> <span class="math inline">\(N_d(\boldsymbol \mu, \boldsymbol \Sigma)\)</span> as a generalisation of univariate normal distribution <span class="math inline">\(N(\mu, \sigma^2)\)</span></li>
-<li>The <strong>categorical distribution</strong> <span class="math inline">\(\text{Cat}(\boldsymbol \pi)\)</span> as a generalisation of the Bernoulli distribution <span class="math inline">\(\text{Ber}(\theta)\)</span></li>
-<li>The <strong>multinomial distribution</strong> <span class="math inline">\(\text{Mult}(n, \boldsymbol \pi)\)</span> as a generalisation of binomial distribution <span class="math inline">\(\text{Bin}(n, \theta)\)</span></li>
+<li>The <strong>categorical distribution</strong> <span class="math inline">\(\operatorname{Cat}(\boldsymbol \pi)\)</span> as a generalisation of the Bernoulli distribution <span class="math inline">\(\operatorname{Ber}(\theta)\)</span></li>
+<li>The <strong>multinomial distribution</strong> <span class="math inline">\(\operatorname{Mult}(n, \boldsymbol \pi)\)</span> as a generalisation of binomial distribution <span class="math inline">\(\operatorname{Bin}(n, \theta)\)</span></li>
 </ul>
 <p>The above distribution have already been introduced earlier in <a href="https://strimmerlab.github.io/publications/lecture-notes/MATH27720-stats2/">MATH27720 Statistics 2</a>.</p>
 <p>Conceptually, these multivariate generalisation work behave exactly the same as their univariate counterparts and are employed in the same settings.</p>
@@ -571,9 +574,9 @@ If any <span class="math inline">\(\lambda_i = 0\)</span> then <span class="math
 <h3 class="anchored" data-anchor-id="further-multivariate-distributions">Further multivariate distributions</h3>
 <p>For multivariate Bayesian analyis we also need to consider a number of further multivariate distributions:</p>
 <ul>
-<li>The <strong>Dirichlet distribution</strong> <span class="math inline">\(\text{Dir}(\boldsymbol \alpha)\)</span> as the generalisation of the beta distribution <span class="math inline">\(\text{Beta}(\alpha, \beta)\)</span>,</li>
-<li>The <strong>Wishart distribution</strong> as the generalisation of the gamma distribution <span class="math inline">\(\text{Gam}(\alpha, \theta)\)</span>,</li>
-<li>The <strong>inverse Wishart distribution</strong> as the generalisation of the inverse gamma distribution <span class="math inline">\(\text{IG}(\alpha, \beta)\)</span>.</li>
+<li>The <strong>Dirichlet distribution</strong> <span class="math inline">\(\operatorname{Dir}(\boldsymbol \alpha)\)</span> as the generalisation of the beta distribution <span class="math inline">\(\operatorname{Beta}(\alpha, \beta)\)</span>,</li>
+<li>The <strong>Wishart distribution</strong> as the generalisation of the gamma distribution <span class="math inline">\(\operatorname{Gam}(\alpha, \theta)\)</span>,</li>
+<li>The <strong>inverse Wishart distribution</strong> as the generalisation of the inverse gamma distribution <span class="math inline">\(\operatorname{IG}(\alpha, \beta)\)</span>.</li>
 </ul>
 <p>For technical details of the densities etc. of the multivariate distribution families we refer to the supplementary <a href="https://strimmerlab.github.io/publications/lecture-notes/probability-distribution-refresher/index.html">Probability and Distribution refresher notes</a>.</p>
 </section>
@@ -584,7 +587,7 @@ If any <span class="math inline">\(\lambda_i = 0\)</span> then <span class="math
 <p>The multivariate normal model is a generalisation of the univariate normal distribution from dimension 1 to dimension <span class="math inline">\(d\)</span>.</p>
 <section id="univariate-normal-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="univariate-normal-distribution">Univariate normal distribution:</h3>
-<p><span class="math display">\[\text{Dimension } d = 1\]</span> <span class="math display">\[x \sim N(\mu, \sigma^2)\]</span> <span class="math display">\[\text{E}(x) = \mu \space , \space  \text{Var}(x) = \sigma^2\]</span></p>
+<p><span class="math display">\[\text{Dimension } d = 1\]</span> <span class="math display">\[x \sim N(\mu, \sigma^2)\]</span> <span class="math display">\[\operatorname{E}(x) = \mu \space , \space  \operatorname{Var}(x) = \sigma^2\]</span></p>
 <p><strong>Probability Density Function</strong>:</p>
 <p><span class="math display">\[f(x |\mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right) \]</span></p>
 <p><strong>Plot of univariate normal density </strong></p>
@@ -609,13 +612,13 @@ Figure&nbsp;1.1: Illustration of the density of the normal distribution.
 <span class="math display">\[
 H(F) = \frac{1}{2} (\log(2 \pi \sigma^2) + 1)
 \]</span></p>
-<p><strong>Cross-entropy</strong>:<br>
+<p><strong>Mean log-loss</strong>:<br>
 <span class="math display">\[
-H(F_{\text{ref}}, F) = \frac{1}{2} \left( \frac{(\mu - \mu_{\text{ref}})^2}{ \sigma^2 }
+R(F_{\text{ref}}, F) = \frac{1}{2} \left( \frac{(\mu - \mu_{\text{ref}})^2}{ \sigma^2 }
 +\frac{\sigma^2_{\text{ref}}}{\sigma^2}  +\log(2 \pi \sigma^2) \right)
 \]</span> <strong>KL divergence</strong>:<br>
 <span class="math display">\[
-D_{\text{KL}}(F_{\text{ref}}, F) = H(F_{\text{ref}}, F) - H(F_{\text{ref}}) =
+D_{\text{KL}}(F_{\text{ref}}, F) = R(F_{\text{ref}}, F) - H(F_{\text{ref}}) =
 \frac{1}{2} \left( \frac{(\mu - \mu_{\text{ref}})^2}{ \sigma^2 }
 +\frac{\sigma^2_{\text{ref}}}{\sigma^2}  -\log\left(\frac{\sigma^2_{\text{ref}}}{ \sigma^2}\right) -1
 \right)
@@ -625,7 +628,7 @@ D_{\text{KL}}(F_{\text{ref}}, F) = H(F_{\text{ref}}, F) - H(F_{\text{ref}}) =
 </section>
 <section id="multivariate-normal-model" class="level3">
 <h3 class="anchored" data-anchor-id="multivariate-normal-model">Multivariate normal model</h3>
-<p><span class="math display">\[\text{Dimension } d\]</span> <span class="math display">\[\boldsymbol x\sim N_d(\boldsymbol \mu, \boldsymbol \Sigma)\]</span> <span class="math display">\[\text{E}(\boldsymbol x) = \boldsymbol \mu\space , \space  \text{Var}(\boldsymbol x) = \boldsymbol \Sigma\]</span></p>
+<p><span class="math display">\[\text{Dimension } d\]</span> <span class="math display">\[\boldsymbol x\sim N_d(\boldsymbol \mu, \boldsymbol \Sigma)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol x) = \boldsymbol \mu\space , \space  \operatorname{Var}(\boldsymbol x) = \boldsymbol \Sigma\]</span></p>
 <p><strong>Density</strong>:</p>
 <p><span class="math display">\[f(\boldsymbol x| \boldsymbol \mu, \boldsymbol \Sigma) = \det(2 \pi \boldsymbol \Sigma)^{-\frac{1}{2}} \exp\left({{-\frac{1}{2}} \underbrace{\underbrace{(\boldsymbol x-\boldsymbol \mu)^T}_{1 \times d} \underbrace{\boldsymbol \Sigma^{-1}}_{d \times d} \underbrace{(\boldsymbol x-\boldsymbol \mu)}_{d \times 1} }_{1 \times 1 = \text{scalar!}}}\right)\]</span></p>
 <ul>
@@ -666,19 +669,19 @@ Figure&nbsp;1.2: Illustration of the density of the bivariate normal distributio
 <span class="math display">\[
 H = \frac{1}{2} (\log \det(2 \pi \boldsymbol \Sigma) + d)
 \]</span></p>
-<p><strong>Cross-entropy</strong>:<br>
+<p><strong>Mean log-loss</strong>:<br>
 <span class="math display">\[
-H(F_{\text{ref}}, F) = \frac{1}{2}   \biggl\{
+R(F_{\text{ref}}, F) = \frac{1}{2}   \biggl\{
         (\boldsymbol \mu-\boldsymbol \mu_{\text{ref}})^T \boldsymbol \Sigma^{-1} (\boldsymbol \mu-\boldsymbol \mu_{\text{ref}})
-      + \text{Tr}\biggl(\boldsymbol \Sigma^{-1} \boldsymbol \Sigma_{\text{ref}} \biggr)
+      + \operatorname{Tr}\biggl(\boldsymbol \Sigma^{-1} \boldsymbol \Sigma_{\text{ref}} \biggr)
     + \log \det \biggl( 2 \pi \boldsymbol \Sigma\biggr)    \biggr\}
 \]</span> <strong>KL divergence</strong>:<br>
 <span class="math display">\[
 \begin{split}
-D_{\text{KL}}(F_{\text{ref}}, F) &amp;= H(F_{\text{ref}}, F) - H(F_{\text{ref}}) \\
+D_{\text{KL}}(F_{\text{ref}}, F) &amp;= R(F_{\text{ref}}, F) - H(F_{\text{ref}}) \\
 &amp;= \frac{1}{2}   \biggl\{
         (\boldsymbol \mu-\boldsymbol \mu_{\text{ref}})^T \boldsymbol \Sigma^{-1} (\boldsymbol \mu-\boldsymbol \mu_{\text{ref}})
-      + \text{Tr}\biggl(\boldsymbol \Sigma^{-1} \boldsymbol \Sigma_{\text{ref}} \biggr)
+      + \operatorname{Tr}\biggl(\boldsymbol \Sigma^{-1} \boldsymbol \Sigma_{\text{ref}} \biggr)
     - \log \det \biggl( \boldsymbol \Sigma^{-1} \boldsymbol \Sigma_{\text{ref}} \biggr)
      - d   \biggr\} \\
 \end{split}
@@ -687,8 +690,8 @@ D_{\text{KL}}(F_{\text{ref}}, F) &amp;= H(F_{\text{ref}}, F) - H(F_{\text{ref}})
 <section id="shape-of-the-multivariate-normal-density" class="level3">
 <h3 class="anchored" data-anchor-id="shape-of-the-multivariate-normal-density">Shape of the multivariate normal density</h3>
 <p>Now we show that the contour lines of the multivariate normal density always take on the form of an ellipse, and that the radii and orientation of the ellipse is determined by the eigenvalues of <span class="math inline">\(\boldsymbol \Sigma\)</span>.</p>
-<p>We start by observing that a circle with radius <span class="math inline">\(r\)</span> around the origin can be described as the set of points <span class="math inline">\((x_1,x_2)\)</span> satisfying <span class="math inline">\(x_1^2+x_2^2 = r^2\)</span>, or equivalently, <span class="math inline">\(\frac{x_1^2}{r^2} + \frac{x_2^2}{r^2} = 1\)</span>. This is generalised to the shape of an ellipse by allowing (in two dimensions) for two radii <span class="math inline">\(r_1\)</span> and <span class="math inline">\(r_2\)</span> with <span class="math inline">\(\frac{x_1^2}{r_1^2} + \frac{x_2^2}{r_2^2} = 1\)</span>, or in vector notation <span class="math inline">\(\boldsymbol x^T \text{Diag}(r_1^2, r_2^2)^{-1} \boldsymbol x= 1\)</span>. Here two axes of the ellipse are parallel to the two coordinate axes.</p>
-<p>In <span class="math inline">\(d\)</span> dimensions and allowing for rotation of the axes and a shift of the origin from 0 to <span class="math inline">\(\boldsymbol \mu\)</span> the condition for an ellipse is <span class="math display">\[(\boldsymbol x-\boldsymbol \mu)^T \boldsymbol Q\, \text{Diag}(r_1^2, \ldots , r_d^2)^{-1} \boldsymbol Q^T (\boldsymbol x-\boldsymbol \mu) = 1\]</span> where <span class="math inline">\(\boldsymbol Q\)</span> is an orthogonal matrix whose column vectors indicate the direction of the axes. These are also called the <strong>principal axes</strong> of the ellipse, and by construction all <span class="math inline">\(d\)</span> principal axes are <strong>perpendicular</strong> to each other.</p>
+<p>We start by observing that a circle with radius <span class="math inline">\(r\)</span> around the origin can be described as the set of points <span class="math inline">\((x_1,x_2)\)</span> satisfying <span class="math inline">\(x_1^2+x_2^2 = r^2\)</span>, or equivalently, <span class="math inline">\(\frac{x_1^2}{r^2} + \frac{x_2^2}{r^2} = 1\)</span>. This is generalised to the shape of an ellipse by allowing (in two dimensions) for two radii <span class="math inline">\(r_1\)</span> and <span class="math inline">\(r_2\)</span> with <span class="math inline">\(\frac{x_1^2}{r_1^2} + \frac{x_2^2}{r_2^2} = 1\)</span>, or in vector notation <span class="math inline">\(\boldsymbol x^T \operatorname{Diag}(r_1^2, r_2^2)^{-1} \boldsymbol x= 1\)</span>. Here two axes of the ellipse are parallel to the two coordinate axes.</p>
+<p>In <span class="math inline">\(d\)</span> dimensions and allowing for rotation of the axes and a shift of the origin from 0 to <span class="math inline">\(\boldsymbol \mu\)</span> the condition for an ellipse is <span class="math display">\[(\boldsymbol x-\boldsymbol \mu)^T \boldsymbol Q\, \operatorname{Diag}(r_1^2, \ldots , r_d^2)^{-1} \boldsymbol Q^T (\boldsymbol x-\boldsymbol \mu) = 1\]</span> where <span class="math inline">\(\boldsymbol Q\)</span> is an orthogonal matrix whose column vectors indicate the direction of the axes. These are also called the <strong>principal axes</strong> of the ellipse, and by construction all <span class="math inline">\(d\)</span> principal axes are <strong>perpendicular</strong> to each other.</p>
 <p>A contour line of a probability density function is a set of connected points where the density assumes the same constant value. In the case of the multivariate normal distribution keeping the density <span class="math inline">\(f(\boldsymbol x| \boldsymbol \mu, \boldsymbol \Sigma)\)</span> at some fixed value implies that <span class="math inline">\((\boldsymbol x-\boldsymbol \mu)^T \boldsymbol \Sigma^{-1} (\boldsymbol x-\boldsymbol \mu) = c\)</span> where <span class="math inline">\(c\)</span> is a constant. Using the eigenvalue decomposition of <span class="math inline">\(\boldsymbol \Sigma= \boldsymbol U\boldsymbol \Lambda\boldsymbol U^T\)</span> we can rewrite this condition as <span class="math display">\[
 (\boldsymbol x-\boldsymbol \mu)^T \boldsymbol U\boldsymbol \Lambda^{-1} \boldsymbol U^T (\boldsymbol x-\boldsymbol \mu) = c \,.
 \]</span> This implies that</p>
@@ -703,7 +706,7 @@ D_{\text{KL}}(F_{\text{ref}}, F) &amp;= H(F_{\text{ref}}, F) - H(F_{\text{ref}})
 <h3 class="anchored" data-anchor-id="three-types-of-covariances">Three types of covariances</h3>
 <p>Following the above we can parametrise a covariance matrix in terms of its i) volume, ii) shape and iii) orientation by writing <span class="math display">\[
 \boldsymbol \Sigma= \kappa \, \boldsymbol U\boldsymbol A\boldsymbol U^T = \boldsymbol U\; \left(\kappa \boldsymbol A\right) \; \boldsymbol U^T
-\]</span> with <span class="math inline">\(\boldsymbol A=\text{Diag}(a_1, \ldots, a_d)\)</span> and <span class="math inline">\(\det(\boldsymbol A) = \prod_{i=1}^d a_i = 1\)</span>. Note that in this parametrisation the eigenvalues of <span class="math inline">\(\boldsymbol \Sigma\)</span> are <span class="math inline">\(\lambda_i = \kappa a_i\)</span>.</p>
+\]</span> with <span class="math inline">\(\boldsymbol A=\operatorname{Diag}(a_1, \ldots, a_d)\)</span> and <span class="math inline">\(\det(\boldsymbol A) = \prod_{i=1}^d a_i = 1\)</span>. Note that in this parametrisation the eigenvalues of <span class="math inline">\(\boldsymbol \Sigma\)</span> are <span class="math inline">\(\lambda_i = \kappa a_i\)</span>.</p>
 <ol type="i">
 <li>The <strong>volume</strong> is <span class="math inline">\(\det(\boldsymbol \Sigma) = \kappa^d\)</span>, determined by a single parameter <span class="math inline">\(\kappa\)</span>. This parameter can be interpreted as the length of the side of a <span class="math inline">\(d\)</span>-dimensional hypercube.</li>
 <li>The <strong>shape</strong> is determined by the diagonal matrix <span class="math inline">\(\boldsymbol A\)</span> with <span class="math inline">\(d-1\)</span> free parameters. Note that there are only <span class="math inline">\(d-1\)</span> and not <span class="math inline">\(d\)</span> free parameters because of the constraint <span class="math inline">\(\det(\boldsymbol A) = 1\)</span>.</li>
@@ -778,7 +781,7 @@ B = \left\{ \boldsymbol x: \frac{g_d(\boldsymbol x)}{ g_d(0)} &gt; \eta    \righ
 \]</span> which can be equivalently written as the set <span class="math display">\[
 B = \{ \boldsymbol x: \boldsymbol x^T \boldsymbol x= r^2 &lt; -2 \log(\eta) = r^2_{\max} \}
 \]</span></p>
-<p>Each individual component in the sample <span class="math inline">\(\boldsymbol x\)</span> is independently distributed as <span class="math inline">\(x_i \sim N(0,1)\)</span>, hence <span class="math inline">\(r^2 \sim \text{$\chi^2_{d}$}\)</span> is chi-squared distributed with degree of freedom <span class="math inline">\(d\)</span>. The probability <span class="math inline">\(\text{Pr}(\boldsymbol x\in B)\)</span> can thus be obtained as the value of the cumulative density function of a chi-squared distribution with <span class="math inline">\(d\)</span> degrees of freedom at <span class="math inline">\(r^2_{\max}\)</span>. Computing this probability for fixed <span class="math inline">\(\eta\)</span> as a function of the dimension <span class="math inline">\(d\)</span> we obtain the curve shown in <a href="#fig-probmass" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>. In this plot we have used <span class="math inline">\(\eta=0.001\)</span>. You can see that for dimensions up to around <span class="math inline">\(d=10\)</span> the probability mass is indeed concentrated in the center of the distribution but from <span class="math inline">\(d=30\)</span> onwards it has moved completely to the tails.</p>
+<p>Each individual component in the sample <span class="math inline">\(\boldsymbol x\)</span> is independently distributed as <span class="math inline">\(x_i \sim N(0,1)\)</span>, hence <span class="math inline">\(r^2 \sim \chi^2_{d}\)</span> is chi-squared distributed with degree of freedom <span class="math inline">\(d\)</span>. The probability <span class="math inline">\(\operatorname{Pr}(\boldsymbol x\in B)\)</span> can thus be obtained as the value of the cumulative density function of a chi-squared distribution with <span class="math inline">\(d\)</span> degrees of freedom at <span class="math inline">\(r^2_{\max}\)</span>. Computing this probability for fixed <span class="math inline">\(\eta\)</span> as a function of the dimension <span class="math inline">\(d\)</span> we obtain the curve shown in <a href="#fig-probmass" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>. In this plot we have used <span class="math inline">\(\eta=0.001\)</span>. You can see that for dimensions up to around <span class="math inline">\(d=10\)</span> the probability mass is indeed concentrated in the center of the distribution but from <span class="math inline">\(d=30\)</span> onwards it has moved completely to the tails.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-probmass" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="b">
@@ -795,7 +798,7 @@ Figure&nbsp;1.6: Concentration of probability mass in the center of a multivaria
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-MKB1979" class="csl-entry" role="listitem">
 Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>. Academic Press.
 </div>
@@ -863,13 +866,14 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -889,7 +893,8 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -898,8 +903,69 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -913,6 +979,7 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -957,44 +1024,54 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1093,7 +1170,10 @@ Mardia, K. V., J. T. Kent, and J. M. Bibby. 1979. <em>Multivariate Analysis</em>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./00-preface.html" class="pagination-link" aria-label="Preface">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>

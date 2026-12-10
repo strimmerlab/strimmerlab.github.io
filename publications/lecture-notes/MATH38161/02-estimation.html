@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>2&nbsp; Multivariate estimation – Multivariate Statistics and Machine Learning</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./01-multivariate.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c63e616a2164fee75212f002d4510366.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-af428fc371d0c56598214e0b22fb00bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -71,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -84,7 +91,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -102,17 +109,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-estimation.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Multivariate estimation</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02-estimation.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Multivariate estimation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -123,7 +130,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Multivariate Statistics and Machine Learning</a> 
@@ -198,13 +205,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./08-further-study.html" class="sidebar-item-text sidebar-link">
@@ -219,7 +223,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -252,7 +256,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -287,7 +291,7 @@ window.Quarto = {
 <p>For large <span class="math inline">\(n\)</span> we have thanks to the law of large numbers: <span class="math display">\[\underbrace{F}_{\text{true}} \approx \underbrace{\widehat{F}_n}_{\text{empirical}}\]</span></p>
 <p>We now would like to estimate <span class="math inline">\(A\)</span> which is a <em>functional</em> <span class="math inline">\(A=m(F)\)</span> of the distribution <span class="math inline">\(F\)</span> — recall that a functional is a function that takes another function as argument. For example all standard distributional summaries such as the mean, the median etc. are derived from <span class="math inline">\(F\)</span> and hence are functionals of <span class="math inline">\(F\)</span>.</p>
 <p>The <em>empirical estimate</em> is obtained by replacing the unknown true distribution <span class="math inline">\(F\)</span> with the observed empirical distribution: <span class="math inline">\(\hat{A} = m(\widehat{F}_n)\)</span>.</p>
-<p>For example, the expectation of a random variable is approximated/estimated as the average over the observations: <span class="math display">\[\text{E}_F(\boldsymbol x) \approx \text{E}_{\widehat{F}_n}(\boldsymbol x) = \frac{1}{n}\sum^{n}_{k=1} \boldsymbol x_k\]</span> <span class="math display">\[\text{E}_F(g(\boldsymbol x)) \approx  \text{E}_{\widehat{F}_n}(g(\boldsymbol x)) = \frac{1}{n}\sum^{n}_{k=1} g(\boldsymbol x_k)\]</span></p>
+<p>For example, the expectation of a random variable is approximated/estimated as the average over the observations: <span class="math display">\[\operatorname{E}_F(\boldsymbol x) \approx \operatorname{E}_{\widehat{F}_n}(\boldsymbol x) = \frac{1}{n}\sum^{n}_{k=1} \boldsymbol x_k\]</span> <span class="math display">\[\operatorname{E}_F(g(\boldsymbol x)) \approx  \operatorname{E}_{\widehat{F}_n}(g(\boldsymbol x)) = \frac{1}{n}\sum^{n}_{k=1} g(\boldsymbol x_k)\]</span></p>
 <p><strong>Simple recipe to obtain an empirical estimator</strong>: simply replace the expectation operator by the sample average.</p>
 <p><strong>What does this work:</strong> the empirical distribution <span class="math inline">\(\widehat{F}_n\)</span> is the nonparametric maximum likelihood estimate of <span class="math inline">\(F\)</span> (see below for likelihood estimation).</p>
 <p>Note: the approximation of <span class="math inline">\(F\)</span> by <span class="math inline">\(\widehat{F}_n\)</span> is also the basis other approaches such as Efron’s bootstrap method (1979) <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
@@ -295,9 +299,9 @@ window.Quarto = {
 <section id="empirical-estimates-of-mean-and-covariance" class="level3">
 <h3 class="anchored" data-anchor-id="empirical-estimates-of-mean-and-covariance">Empirical estimates of mean and covariance</h3>
 <p>Recall the definitions: <span class="math display">\[
-\boldsymbol \mu= \text{E}(\boldsymbol x)
+\boldsymbol \mu= \operatorname{E}(\boldsymbol x)
 \]</span> and <span class="math display">\[
-\boldsymbol \Sigma= \text{E}\left(   (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T \right)
+\boldsymbol \Sigma= \operatorname{E}\left(   (\boldsymbol x-\boldsymbol \mu) (\boldsymbol x-\boldsymbol \mu)^T \right)
 \]</span></p>
 <p>For the empirical estimate we replace the expectations by the corresponding sample averages.</p>
 <p>These resulting estimators can be written in three different ways:</p>
@@ -337,10 +341,10 @@ x_{kj}-\hat{\mu}_j )\]</span></p>
 <p>R.A. Fisher (1922) <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>: model-based estimators using the density or probability mass function</p>
 <p><strong>Log-likelihood function</strong>:</p>
 <p>Observing data <span class="math inline">\(D=\{ \boldsymbol x_1, \ldots, \boldsymbol x_n\}\)</span> the log-likelihood function is</p>
-<p><span class="math display">\[\log L(\boldsymbol \theta| D ) = \sum^{n}_{k=1}  \underbrace{\log f}_{\text{log-density}}(\boldsymbol x_k |\boldsymbol \theta)\]</span></p>
-<p><strong>Maximum likelihood estimate:</strong> <span class="math display">\[\hat{\boldsymbol \theta}_{\text{ML}}=\underset{\boldsymbol \theta}{\arg\,\max} \log L(\boldsymbol \theta| D)\]</span></p>
+<p><span class="math display">\[\ell(\boldsymbol \theta| D) = \log L(\boldsymbol \theta| D ) = \sum^{n}_{k=1}  \underbrace{\log p}_{\text{log-pdmf}}(\boldsymbol x_k |\boldsymbol \theta)\]</span></p>
+<p><strong>Maximum likelihood estimate:</strong> <span class="math display">\[\hat{\boldsymbol \theta}_{\text{ML}}=\underset{\boldsymbol \theta}{\arg\,\max} \, \ell(\boldsymbol \theta| D)\]</span></p>
 <p>Maximum likelihood (ML) finds the parameters that make the observed data most likely (it does <em>not</em> find the most probable model!)</p>
-<p>Recall from <a href="https://strimmerlab.github.io/publications/lecture-notes/MATH27720-stats2/">MATH27720 Statistics 2</a> that maximum likelihood is closely linked to minimising the Kullback-Leibler (KL) divergence <span class="math inline">\(D_{\text{KL}}(F, F_{\boldsymbol \theta})\)</span> between the unknown true model <span class="math inline">\(F\)</span> and the specified model <span class="math inline">\(F_{\boldsymbol \theta}\)</span>. Specifically, for large sample size <span class="math inline">\(n\)</span> the model <span class="math inline">\(F_{\hat{\boldsymbol \theta}}\)</span> fit by maximum likelihood is indeed the model that is closest to <span class="math inline">\(F\)</span>.</p>
+<p>Recall from <a href="https://strimmerlab.github.io/publications/lecture-notes/MATH27720-stats2/">MATH27720 Statistics 2</a> that maximum likelihood is closely linked to minimising the Kullback-Leibler (KL) divergence <span class="math inline">\(D_{\text{KL}}(Q, P(\boldsymbol \theta))\)</span> between the unknown true model <span class="math inline">\(Q\)</span> and the specified model <span class="math inline">\(P(\boldsymbol \theta)\)</span>. Specifically, for large sample size <span class="math inline">\(n\)</span> the model <span class="math inline">\(P(\hat{\boldsymbol \theta})\)</span> fit by maximum likelihood is indeed the model that is closest to <span class="math inline">\(Q\)</span>.</p>
 <p>Correspondingly, the great appeal of <strong>maximum likelihood estimates</strong> (MLEs) is that they <strong>are optimal for large</strong> <span class="math inline">\(\mathbf{n}\)</span>, i.e.&nbsp;so that <strong>for large sample size no estimator can be constructed that outperforms the MLE</strong> (note the emphasis on “for large <span class="math inline">\(n\)</span>”!). A further advantage of the method of maximum likelihood is that it does not only provide a point estimate but also the asymptotic error (via the observed Fisher information which is related to the curvature of the log-likelihood function).</p>
 </section>
 <section id="maximum-likelihood-estimates-of-the-parameters-of-the-multivariate-normal-distribution" class="level3">
@@ -365,18 +369,18 @@ x_{kj}-\hat{\mu}_j )\]</span></p>
 <p>With <span class="math inline">\(\boldsymbol x_1,...,\boldsymbol x_n \sim N_d(\boldsymbol \mu, \boldsymbol \Sigma)\)</span> one can find the exact distributions of the estimators. The sample average is denoted by <span class="math inline">\(\bar{\boldsymbol x}= \frac{1}{n}\sum_{i=1}^n \boldsymbol x_i\)</span></p>
 <p><strong>1. Distribution of the estimate of the mean:</strong></p>
 <p>The empirical estimate of the mean is normally distributed:</p>
-<p><span class="math display">\[\hat{\boldsymbol \mu}_{ML}=\bar{\boldsymbol x} \sim N_d\left(\boldsymbol \mu, \frac{\boldsymbol \Sigma}{n}\right)\]</span> Since <span class="math inline">\(\text{E}(\hat{\boldsymbol \mu}_{ML}) = \boldsymbol \mu\Longrightarrow \hat{\boldsymbol \mu}_{ML}\)</span> is unbiased.</p>
+<p><span class="math display">\[\hat{\boldsymbol \mu}_{ML}=\bar{\boldsymbol x} \sim N_d\left(\boldsymbol \mu, \frac{\boldsymbol \Sigma}{n}\right)\]</span> Since <span class="math inline">\(\operatorname{E}(\hat{\boldsymbol \mu}_{ML}) = \boldsymbol \mu\Longrightarrow \hat{\boldsymbol \mu}_{ML}\)</span> is unbiased.</p>
 <p><strong>2. Distribution of the covariance estimate:</strong></p>
 <p>The empirical and unbiased estimate of the covariance matrix is Wishart distributed:</p>
 <p>Case of unknown mean <span class="math inline">\(\boldsymbol \mu\)</span> (estimated by <span class="math inline">\(\bar{\boldsymbol x}\)</span>):</p>
-<p><span class="math display">\[\widehat{\boldsymbol \Sigma}_{ML} = \frac{1}{n}\sum_{i=1}^n (\boldsymbol x_i -\bar{\boldsymbol x})(\boldsymbol x_i -\bar{\boldsymbol x})^T \sim \text{Wis}\left(\frac{\boldsymbol \Sigma}{n}, n-1\right)\]</span></p>
-<p>Since <span class="math inline">\(\text{E}(\widehat{\boldsymbol \Sigma}_{ML}) = \frac{n-1}{n}\boldsymbol \Sigma\)</span> <span class="math inline">\(\Longrightarrow \widehat{\boldsymbol \Sigma}_{ML}\)</span> is biased, with <span class="math inline">\(\text{Bias}(\widehat{\boldsymbol \Sigma}_{ML} ) = \boldsymbol \Sigma- \text{E}(\widehat{\boldsymbol \Sigma}_{ML}) = -\frac{\boldsymbol \Sigma}{n}\)</span>.</p>
+<p><span class="math display">\[\widehat{\boldsymbol \Sigma}_{ML} = \frac{1}{n}\sum_{i=1}^n (\boldsymbol x_i -\bar{\boldsymbol x})(\boldsymbol x_i -\bar{\boldsymbol x})^T \sim \operatorname{Wis}\left(\frac{\boldsymbol \Sigma}{n}, n-1\right)\]</span></p>
+<p>Since <span class="math inline">\(\operatorname{E}(\widehat{\boldsymbol \Sigma}_{ML}) = \frac{n-1}{n}\boldsymbol \Sigma\)</span> <span class="math inline">\(\Longrightarrow \widehat{\boldsymbol \Sigma}_{ML}\)</span> is biased, with <span class="math inline">\(\operatorname{Bias}(\widehat{\boldsymbol \Sigma}_{ML} ) = \boldsymbol \Sigma- \operatorname{E}(\widehat{\boldsymbol \Sigma}_{ML}) = -\frac{\boldsymbol \Sigma}{n}\)</span>.</p>
 <p>Easy to make unbiased: <span class="math inline">\(\widehat{\boldsymbol \Sigma}_{UB} = \frac{n}{n-1}\widehat{\boldsymbol \Sigma}_{ML}=
-\frac{1}{n-1}\sum^n_{k=1}\left(\boldsymbol x_k-\bar{\boldsymbol x}\right)\left(\boldsymbol x_k-\bar{\boldsymbol x}\right)^T\)</span> which is distributed as <span class="math display">\[\widehat{\boldsymbol \Sigma}_{UB}  \sim \text{Wis}\left(\frac{\boldsymbol \Sigma}{n-1}, n-1\right)\]</span></p>
-<p>Hence <span class="math inline">\(\text{E}(\widehat{\boldsymbol \Sigma}_{UB}) = \boldsymbol \Sigma\)</span> <span class="math inline">\(\Longrightarrow \widehat{\boldsymbol \Sigma}_{UB}\)</span> is unbiased.</p>
+\frac{1}{n-1}\sum^n_{k=1}\left(\boldsymbol x_k-\bar{\boldsymbol x}\right)\left(\boldsymbol x_k-\bar{\boldsymbol x}\right)^T\)</span> which is distributed as <span class="math display">\[\widehat{\boldsymbol \Sigma}_{UB}  \sim \operatorname{Wis}\left(\frac{\boldsymbol \Sigma}{n-1}, n-1\right)\]</span></p>
+<p>Hence <span class="math inline">\(\operatorname{E}(\widehat{\boldsymbol \Sigma}_{UB}) = \boldsymbol \Sigma\)</span> <span class="math inline">\(\Longrightarrow \widehat{\boldsymbol \Sigma}_{UB}\)</span> is unbiased.</p>
 <p>But unbiasedness of an estimator is <strong>not</strong> a very relevant criterion in multivariate statistics, especially when the number of samples is small compared to the dimension (see further below).</p>
 <p>Covariance estimator for known mean <span class="math inline">\(\boldsymbol \mu\)</span>:</p>
-<p><span class="math display">\[\frac{1}{n}\sum_{i=1}^n (\boldsymbol x_i -\boldsymbol \mu)(\boldsymbol x_i -\boldsymbol \mu)^T \sim \text{Wis}\left(\frac{\boldsymbol \Sigma}{n}, n\right)\]</span></p>
+<p><span class="math display">\[\frac{1}{n}\sum_{i=1}^n (\boldsymbol x_i -\boldsymbol \mu)(\boldsymbol x_i -\boldsymbol \mu)^T \sim \operatorname{Wis}\left(\frac{\boldsymbol \Sigma}{n}, n\right)\]</span></p>
 </section>
 <section id="small-sample-estimation" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="small-sample-estimation"><span class="header-section-number">2.5</span> Small sample estimation</h2>
@@ -467,14 +471,14 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
 </figcaption>
 </figure>
 </div>
-<p>One way to do this is to chose <span class="math inline">\(\lambda\)</span> to minimise <span class="math inline">\(\text{MSE}\)</span> (Mean Squared Error) — see <a href="#fig-biasvariance" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>. This is also called L2 regularisation or Ridge regularisation.</p>
-<p>Bias-variance trade-off: <span class="math inline">\(\text{MSE}\)</span> is composed of squared bias and variance.</p>
-<p><span class="math display">\[\text{MSE}(\theta) = \text{E}((\hat{\theta}-\theta)^2) = \text{Bias}(\hat{\theta})^2 + \text{Var}(\hat{\theta})\]</span> with <span class="math inline">\(\text{Bias}(\hat{\theta}) = \text{E}(\hat{\theta})-\theta\)</span></p>
+<p>One way to do this is to chose <span class="math inline">\(\lambda\)</span> to minimise <span class="math inline">\(\operatorname{MSE}\)</span> (Mean Squared Error) — see <a href="#fig-biasvariance" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>. This is also called L2 regularisation or Ridge regularisation.</p>
+<p>Bias-variance trade-off: <span class="math inline">\(\operatorname{MSE}\)</span> is composed of squared bias and variance.</p>
+<p><span class="math display">\[\operatorname{MSE}(\theta) = \operatorname{E}((\hat{\theta}-\theta)^2) = \operatorname{Bias}(\hat{\theta})^2 + \operatorname{Var}(\hat{\theta})\]</span> with <span class="math inline">\(\operatorname{Bias}(\hat{\theta}) = \operatorname{E}(\hat{\theta})-\theta\)</span></p>
 <p><span class="math inline">\(\boldsymbol S\)</span>: ML estimate, many parameters, low bias, high variance<br>
 <span class="math inline">\(\boldsymbol I_d\)</span>: “target”, no parameters, high bias, low variance<br>
 <span class="math inline">\(\Longrightarrow\)</span> <strong>reduce high variance of <span class="math inline">\(\boldsymbol S\)</span> by <em>introducing</em> a bit of bias through <span class="math inline">\(\boldsymbol I_d\)</span></strong>!<br>
-<span class="math inline">\(\Longrightarrow\)</span> overall, <span class="math inline">\(\text{MSE}\)</span> is decreased</p>
-<p>Challenge: since we don’t know the true <span class="math inline">\(\boldsymbol \Sigma\)</span> we cannot actually compute the <span class="math inline">\(\text{MSE}\)</span> directly but have to estimate it! How is this done in practise?</p>
+<span class="math inline">\(\Longrightarrow\)</span> overall, <span class="math inline">\(\operatorname{MSE}\)</span> is decreased</p>
+<p>Challenge: since we don’t know the true <span class="math inline">\(\boldsymbol \Sigma\)</span> we cannot actually compute the <span class="math inline">\(\operatorname{MSE}\)</span> directly but have to estimate it! How is this done in practise?</p>
 <ul>
 <li>by cross-validation (=resampling procedure)</li>
 <li>by using some analytic approximation (e.g.&nbsp;Stein’s formula)</li>
@@ -498,14 +502,14 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
 <section id="dirichlet-multinomial-model" class="level3">
 <h3 class="anchored" data-anchor-id="dirichlet-multinomial-model">Dirichlet-multinomial model</h3>
 <p>This generalises the univariate beta-binomial model.</p>
-<p>The Dirichlet distribution <span class="math inline">\(\text{Dir}(\boldsymbol \alpha)\)</span> is useful as conjugate prior and posterior distribution for the parameters of a categorical distribution.</p>
+<p>The Dirichlet distribution <span class="math inline">\(\operatorname{Dir}(\boldsymbol \alpha)\)</span> is useful as conjugate prior and posterior distribution for the parameters of a categorical distribution.</p>
 <ul>
-<li><p>Data: <span class="math inline">\(D=\{\boldsymbol x_1, \ldots, \boldsymbol x_n\}\)</span> with <span class="math inline">\(\boldsymbol x_i \sim \text{Cat}(\boldsymbol \pi)\)</span></p></li>
+<li><p>Data: <span class="math inline">\(D=\{\boldsymbol x_1, \ldots, \boldsymbol x_n\}\)</span> with <span class="math inline">\(\boldsymbol x_i \sim \operatorname{Cat}(\boldsymbol \pi)\)</span></p></li>
 <li><p>MLE: <span class="math inline">\(\hat{\boldsymbol \pi}_{ML} = \frac{1}{n} \sum_{i=1}^n \boldsymbol x_i\)</span></p></li>
 <li><p>Prior parameters (Dirichlet in mean parametrisation): concentration parameter <span class="math inline">\(k_0\)</span>, mean parameter <span class="math inline">\(\boldsymbol \pi_0\)</span>,<br>
-<span class="math display">\[\boldsymbol \pi\sim \text{Dir}(\boldsymbol \pi_0 k_0)\]</span> <span class="math display">\[\text{E}(\boldsymbol \pi) = \boldsymbol \pi_0\]</span></p></li>
+<span class="math display">\[\boldsymbol \pi\sim \operatorname{Dir}(\boldsymbol \pi_0 k_0)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \pi) = \boldsymbol \pi_0\]</span></p></li>
 <li><p>Posterior parameters: <span class="math inline">\(k_1 = k_0+n\)</span>, <span class="math inline">\(\boldsymbol \pi_1 = \lambda \boldsymbol \pi_0 + (1-\lambda) \, \hat{\boldsymbol \pi}_{ML}\)</span> with <span class="math inline">\(\lambda = \frac{k_0}{k_1}\)</span><br>
-<span class="math display">\[\boldsymbol \pi\,| \, D \sim \text{Dir}(\boldsymbol \pi_1 k_1)\]</span> <span class="math display">\[\text{E}(\boldsymbol \pi\,| \, D) = \boldsymbol \pi_1\]</span></p></li>
+<span class="math display">\[\boldsymbol \pi\,| \, D \sim \operatorname{Dir}(\boldsymbol \pi_1 k_1)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \pi\,| \, D) = \boldsymbol \pi_1\]</span></p></li>
 <li><p>Equivalent update rule (for Dirichlet <span class="math inline">\(\boldsymbol \alpha\)</span> parameter): <span class="math inline">\(\boldsymbol \alpha_0\)</span> <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(\boldsymbol \alpha_1 = \boldsymbol \alpha_0 + \sum_{i=1}^n \boldsymbol x_i = \boldsymbol \alpha_0 + n \hat{\boldsymbol \pi}_{ML}\)</span></p></li>
 </ul>
 </section>
@@ -516,21 +520,21 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
 <ul>
 <li><p>Data: <span class="math inline">\(D =\{\boldsymbol x_1, \ldots, \boldsymbol x_n\}\)</span> with <span class="math inline">\(\boldsymbol x_i \sim N_d(\boldsymbol \mu, \boldsymbol \Sigma)\)</span> with known mean <span class="math inline">\(\boldsymbol \Sigma\)</span></p></li>
 <li><p>MLE: <span class="math inline">\(\widehat{\boldsymbol \mu}_{ML} = \frac{1}{n} \sum_{i=1}^n \boldsymbol x_i\)</span></p></li>
-<li><p>Prior parameters: <span class="math inline">\(k_0\)</span>, <span class="math inline">\(\boldsymbol \mu_0\)</span> <span class="math display">\[\boldsymbol \mu\sim N_d\left(\boldsymbol \mu_0, \frac{\boldsymbol \Sigma}{k_0}\right)\]</span> <span class="math display">\[\text{E}(\boldsymbol \mu) = \boldsymbol \mu_0\]</span></p></li>
+<li><p>Prior parameters: <span class="math inline">\(k_0\)</span>, <span class="math inline">\(\boldsymbol \mu_0\)</span> <span class="math display">\[\boldsymbol \mu\sim N_d\left(\boldsymbol \mu_0, \frac{\boldsymbol \Sigma}{k_0}\right)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \mu) = \boldsymbol \mu_0\]</span></p></li>
 <li><p>Posterior parameters: <span class="math inline">\(k_1 = k_0+n\)</span>, <span class="math inline">\(\boldsymbol \mu_1 = \lambda \boldsymbol \mu_0 + (1-\lambda) \widehat{\boldsymbol \mu}_{ML}\)</span> with <span class="math inline">\(\lambda = \frac{k_0}{k_1}\)</span><br>
-<span class="math display">\[\boldsymbol \mu\, |\, D \sim N_d\left( \boldsymbol \mu_1, \frac{\boldsymbol \Sigma}{k_1}  \right)\]</span> <span class="math display">\[\text{E}(\boldsymbol \mu\, |\, D) = \boldsymbol \mu_1\]</span></p></li>
+<span class="math display">\[\boldsymbol \mu\, |\, D \sim N_d\left( \boldsymbol \mu_1, \frac{\boldsymbol \Sigma}{k_1}  \right)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \mu\, |\, D) = \boldsymbol \mu_1\]</span></p></li>
 </ul>
 </section>
 <section id="inverse-wishart-normal-model" class="level3">
 <h3 class="anchored" data-anchor-id="inverse-wishart-normal-model">Inverse Wishart-normal model</h3>
 <p>This generalises the univariate inverse gamma-normal model for the variance.</p>
-<p>The inverse Wishart distribution <span class="math inline">\(\text{IW}\left(\boldsymbol \Psi, k\right)\)</span> is useful as conjugate prior and posterior distribution of the covariance:</p>
+<p>The inverse Wishart distribution <span class="math inline">\(\operatorname{IW}\left(\boldsymbol \Psi, k\right)\)</span> is useful as conjugate prior and posterior distribution of the covariance:</p>
 <ul>
 <li><p>Data: <span class="math inline">\(D =\{\boldsymbol x_1, \ldots, \boldsymbol x_n\}\)</span> with <span class="math inline">\(\boldsymbol x_i \sim N_d(\boldsymbol \mu, \boldsymbol \Sigma)\)</span> with known mean <span class="math inline">\(\boldsymbol \mu\)</span></p></li>
 <li><p>MLE: <span class="math inline">\(\widehat{\boldsymbol \Sigma}_{ML} = \frac{1}{n} \sum_{i=1}^n (\boldsymbol x_i-\boldsymbol \mu)(\boldsymbol x_i-\boldsymbol \mu)^T\)</span></p></li>
-<li><p>Prior parameters: <span class="math inline">\(\kappa_0\)</span>, <span class="math inline">\(\boldsymbol \Sigma_0\)</span> <span class="math display">\[\boldsymbol \Sigma\sim \text{IW}\left( \kappa_0 \boldsymbol \Sigma_0 \, , \,  \kappa_0+d+1\right)\]</span> <span class="math display">\[\text{E}(\boldsymbol \Sigma) = \boldsymbol \Sigma_0\]</span></p></li>
+<li><p>Prior parameters: <span class="math inline">\(\kappa_0\)</span>, <span class="math inline">\(\boldsymbol \Sigma_0\)</span> <span class="math display">\[\boldsymbol \Sigma\sim \operatorname{IW}\left( \kappa_0 \boldsymbol \Sigma_0 \, , \,  \kappa_0+d+1\right)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \Sigma) = \boldsymbol \Sigma_0\]</span></p></li>
 <li><p>Posterior parameters: <span class="math inline">\(\kappa_1 = \kappa_0+n\)</span>, <span class="math inline">\(\boldsymbol \Sigma_1 = \lambda \boldsymbol \Sigma_0 + (1-\lambda) \widehat{\boldsymbol \Sigma}_{ML}\)</span> with <span class="math inline">\(\lambda = \frac{\kappa_0}{\kappa_1}\)</span><br>
-<span class="math display">\[\boldsymbol \Sigma\, |\, D \sim \text{IW}\left( \kappa_1 \boldsymbol \Sigma_1 \, , \,  \kappa_1+d+1\right)\]</span> <span class="math display">\[\text{E}(\boldsymbol \Sigma\, |\, D) = \boldsymbol \Sigma_1\]</span></p></li>
+<span class="math display">\[\boldsymbol \Sigma\, |\, D \sim \operatorname{IW}\left( \kappa_1 \boldsymbol \Sigma_1 \, , \,  \kappa_1+d+1\right)\]</span> <span class="math display">\[\operatorname{E}(\boldsymbol \Sigma\, |\, D) = \boldsymbol \Sigma_1\]</span></p></li>
 <li><p>Equivalent update rule using <span class="math inline">\(\boldsymbol \Psi\)</span> and <span class="math inline">\(k\)</span> as parameters: <span class="math inline">\(k_0\)</span> <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(k_1 = k_0+n\)</span>, <span class="math inline">\(\boldsymbol \Psi_0\)</span> <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(\boldsymbol \Psi_1 = \boldsymbol \Psi_0 + \sum_{i=1}^n (\boldsymbol x_i-\boldsymbol \mu)(\boldsymbol x_i-\boldsymbol \mu)^T
 = \boldsymbol \Psi_0 + n \widehat{\boldsymbol \Sigma}_{ML}\)</span></p></li>
 </ul>
@@ -606,13 +610,14 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -632,7 +637,8 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -641,8 +647,69 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -656,6 +723,7 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -700,44 +768,54 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -836,7 +914,10 @@ Figure&nbsp;2.2: Bias-variance tradeoff to find optimal shrinkage intensity.
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./01-multivariate.html" class="pagination-link" aria-label="Multivariate random variables">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Multivariate random variables</span></span>
