@@ -237,7 +237,7 @@ window.Quarto = {
   <li><a href="#common-loss-functions" id="toc-common-loss-functions" class="nav-link" data-scroll-target="#common-loss-functions"><span class="header-section-number">4.2</span> Common loss functions</a>
   <ul class="collapse">
   <li><a href="#squared-loss" id="toc-squared-loss" class="nav-link" data-scroll-target="#squared-loss">Squared loss</a></li>
-  <li><a href="#loss" id="toc-loss" class="nav-link" data-scroll-target="#loss">0-1 loss</a></li>
+  <li><a href="#point-mass-loss-and-0-1-loss" id="toc-point-mass-loss-and-0-1-loss" class="nav-link" data-scroll-target="#point-mass-loss-and-0-1-loss">Point mass loss and 0-1 loss</a></li>
   <li><a href="#asymmetric-loss" id="toc-asymmetric-loss" class="nav-link" data-scroll-target="#asymmetric-loss">Asymmetric loss</a></li>
   <li><a href="#absolute-loss" id="toc-absolute-loss" class="nav-link" data-scroll-target="#absolute-loss">Absolute loss</a></li>
   </ul></li>
@@ -330,17 +330,25 @@ L_\text{sq}(x,a) = (x-a)^2
 R_{\text{sq}}(Q, a) = \operatorname{E}_Q((x-a)^2)
 \]</span> which is <strong>minimised at the mean</strong> <span class="math inline">\(a^{\ast} = \operatorname{E}(Q)\)</span>. This follows from <span class="math inline">\(R_{\text{sq}}(Q, a) = \operatorname{E}_Q(x^2) - 2 a \operatorname{E}_Q(x) + a^2\)</span> and <span class="math inline">\(dR_{\text{sq}}(Q, a)/da = - 2 \operatorname{E}_Q(x) + 2 a\)</span>. The <strong>minimum risk</strong> <span class="math inline">\(R_{\text{sq}}(a^{\ast}) = \operatorname{Var}(Q)\)</span> equals the <strong>variance</strong>.</p>
 </section>
-<section id="loss" class="level3">
-<h3 class="anchored" data-anchor-id="loss">0-1 loss</h3>
-<p>The <strong>0-1 loss</strong> function can be written as <span class="math display">\[
-L_{\text{01}}(x, a) =
+<section id="point-mass-loss-and-0-1-loss" class="level3">
+<h3 class="anchored" data-anchor-id="point-mass-loss-and-0-1-loss">Point mass loss and 0-1 loss</h3>
+<p>The <strong>point mass loss</strong> function <span class="math display">\[
+L_{\text{pm}}(x, a) =
 \begin{cases}
 -[x = a] &amp; \text{discrete case} \\
 -\delta(x-a) &amp; \text{continuous case} \\
 \end{cases}
-\]</span> employing the Iverson bracket and the Dirac delta function, respectively. The corresponding risk assuming <span class="math inline">\(x \sim Q\)</span> and pdmf <span class="math inline">\(q(x)\)</span> is <span class="math display">\[
-R_{\text{01}}(Q, a) = -q(a)
-\]</span> which is <strong>minimised at the mode</strong> of the pdmf.</p>
+\]</span> is zero everywhere except for a negative point mass at <span class="math inline">\(a\)</span> (see the point mass distribution discussed in <a href="05-univariate.html#sec-pointmassdist" class="quarto-xref"><span>Section 5.1</span></a>).</p>
+<p>Assuming <span class="math inline">\(x \sim Q\)</span> and pdmf <span class="math inline">\(q(x)\)</span> the corresponding risk <span class="math display">\[
+R_{\text{pm}}(Q, a) = \operatorname{E}_Q(L_{\text{pm}}(x, a)) = -q(a)
+\]</span> is the negative pdmf at <span class="math inline">\(a\)</span>, which is <strong>minimised at the mode(s)</strong> of the pdmf.</p>
+<p>The <strong>0-1 loss</strong> function <span class="math display">\[
+L_{\text{01}}(x, a) = 1-[x = a] =
+\begin{cases}
+0 &amp; \text{for $x=a$} \\
+1 &amp; \text{otherwise} \\
+\end{cases}
+\]</span> is equivalent to the point mass loss for discrete outcomes.</p>
 </section>
 <section id="asymmetric-loss" class="level3">
 <h3 class="anchored" data-anchor-id="asymmetric-loss">Asymmetric loss</h3>
@@ -354,9 +362,9 @@ L_{\text{asym}}(x, a; \tau) =
 </section>
 <section id="absolute-loss" class="level3">
 <h3 class="anchored" data-anchor-id="absolute-loss">Absolute loss</h3>
-<p>For <span class="math inline">\(\tau=1/2\)</span> it reduces to the <strong>absolute loss</strong> <span class="math display">\[
+<p>For <span class="math inline">\(\tau=1/2\)</span> the asymmetric loss reduces to the <strong>absolute loss</strong> <span class="math display">\[
 L_{\text{abs}}(x, a) = | x - a|
-\]</span> whose corresponding risk is <strong>minimised at the median</strong> <span class="math inline">\(x_{1/2}\)</span>.</p>
+\]</span> and the corresponding risk is <strong>minimised at the median</strong> <span class="math inline">\(x_{1/2}\)</span>.</p>
 </section>
 </section>
 <section id="sec-scoringrules" class="level2" data-number="4.3">
